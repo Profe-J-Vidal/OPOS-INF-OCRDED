@@ -1,0 +1,593 @@
+﻿LENGUAJE C: MANIPULACIÓN DE ESTRUCTURAS DE DATOS DINÁMICAS Y ESTÁTICAS. ENTRADA Y SALIDA DE DATOS. GESTIÓN DE PUNTEROS. PUNTEROS A FUNCIONES.
+TEMA 32 (35 SAI )
+ABACUS NT
+Oposiciones 2021
+
+O AbacusNT 2021
+Índice
+1. Introducción 2. Tipos estructurados de datos
+2.1. Arrays o Tablas 2.2. Arrays unidimensionales.
+2.2.1. Arrays multidimensionales. 2.2.2. Cadenas de caracteres 2.2.3. Estructuras 2.2.4. Punteros 2.9. Listas lineales 24. Pilas.
+2.5. Árboles 3. Funciones en C
+3.1.1. Funciones de usuario.
+3.2. Sentencias de preprocesador 3.3. Librerías estándar 3.4. Librería de funciones de usuario 4. Punteros a funciones 4.1. Rutinas en lenguaje ensamblador 5. Gráficos en C 6. Conclusión 6.1. Relación del tema con el sistema educativo actual 7. Bibliografía
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+1. Introducción
+C es un lenguaje de programación de propósito general desarrollado por Dennis Ritchie entre 1969 y 1972 en los Laboratorios Bell, como evolución del anterior lenguaje B, a su vez basado en BCPL.
+GC es un lenguaje orientado a la implementación de sistemas operativos. C es el lenguaje de programación más popular para crear software de sistema, aunque también se utiliza para crear aplicaciones.
+Se trata de un lenguaje de tipos de datos estáticos, débilmente tipificado, de medio nivel, ya que dispone de las estructuras típicas de los lenguajes de alto nivel, pero, a su vez, dispone de construcciones del lenguaje que permiten un control a muy bajo nivel. Los compiladores suelen ofrecer extensiones al lenguaje que posibilitan mezclar código en ensamblador con código C o acceder directamente a memoria o dispositivos periféricos.
+La primera estandarización del lenguaje C fue en ANSI, en 1989. El lenguaje que define este estándar fue conocido vulgarmente como ANSI C. Posteriormente, en 1990, fue ratificado como estándar ISO. La adopción de este estándar es muy amplia por lo que, si los programas creados lo siguen, el código es portable entre plataformas y/o arquitecturas.
+
+2. Tipos estructurados de datos
+
+2.1. Arrays o Tablas
+La declaración de un array especifica el nombre del array, el número de elementos del mismo y el tipo de éstos.
+
+2.2. Arrays unidimensionales. La declaración de un array de una dimensión, se hace de la forma:
+
+tipo nombre [tamaño];
+
+tipo nombre []; tipo indica el tipo de los elementos del array. Puede ser cualquier tipo excepto "void".
+
+nombre
+
+es un identificador que nombra al array.
+
+tamaño
+
+es una constante que especifica el número de elementos del array. El tamaño puede omitirse cuando se inicializa el array, cuando se declara como un parámetro formal en una función o cuando se hace referencia a un array declarado en otra parte del programa.
+
+Ejemplo: int lista [100];
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+2.2.1.Arrays multidimensionales. La declaración de un array de varias dimensiones se hace de la forma:
+tipo nombre [expr-cte]/expr-cte] ...;
+
+tipo nombre [][expr-cte] ...;
+
+La primera "expr-cte" puede omitirse cuando se inicializa el array, cuando se declara como un parámetro formal en una función o cuando hace referencia a un array declarado en otra parte del programa.
+
+El lenguaje C no chequea los límites de una array. Es responsabilidad del programador el realizar este tipo de operaciones.
+
+Para dimensionar un array se pueden emplear constantes o expresiones -a base de constantes de cualquier tipo entero.
+Para acceder a un elemento de un array, se hace mediante el nombre del array seguido de uno o más subíndices, dependiendo de las dimensiones del mismo, cada uno de ellos encerrado entre corchetes. Un subíndice puede ser una constante, una variable o una expresión cualquiera.
+Ejemplo:
+int tabla [20] [80];
+tabla [2] [3] = ((0, 1,2), (5,4, 7);
+2.2.2.Cadenas de caracteres
+
+Una cadena de caracteres es un array unidimensional, en el cual todos sus elementos son de tipo
+
+"
+
+""
+
+char':
+
+char cadena [longitud]; Un array de caracteres puede ser inicializado asignándole un literal. Por ejemplo:
+
+char-cadena [] = "abcd";
+
+Este ejemplo inicializa el array de caracteres "cadena" con cinco elementos (cadena[0] a cadena[4]). El quinto elemento, es el carácter nulo (10), con el cual C finaliza todas las cadenas de caracteres.
+
+Si se especifica el tamaño del array de caracteres y la cadena asignada es más larga que el tamaño especificado, se obtiene un error en el momento de la compilación. Por ejemplo:
+
+char cadena [3] = "abcd";
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+2.2.3.Estructuras
+Una estructura es una agrupación de datos bajo un nombre común. Es un nuevo tipo de datos que puede ser manipulado de la misma forma que los tipos predefinidos como "float, int, char," entre otros. Una estructura se puede definir como una colección de datos de diferentes tipos, lógicamente relacionados. En C una estructura sólo puede contener declaraciones de variables. En otros compiladores, este tipo de construcciones son conocidas como "registros". Crear una estructura es definir un nuevo tipo de datos, denominado tipo estructura y declarar una variable de este tipo. En la definición del tipo estructura, se especifican los elementos que la componen, así como sus tipos. Cada elemento de la estructura recibe el nombre de miembro (campo del registro). La sintaxis es la siguiente:
+struct tipo estructura
+f
+declaraciones de los miembros
+J;
+
+"tipo_estructura" es un identificador que nombra el nuevo tipo definido.
+
+Después de definir un tipo estructura, podemos declarar una variable de ese tipo, de la forma:
+
+struct tipo_estructura [variable], variable]...];
+
+Para referirse a un determinado miembro de la estructura, se utiliza la notación:
+
+variable.miembro Ejemplo:
+
+struct datos
+
+[
+
+char nombre [42];
+
+char domicilio [60];
+
+Cuando los elementos de un array son de tipo estructura, el array recibe el nombre de array de estructuras o array de registros. Esta es una construcción muy útil y potente.
+Una unión es una variable que puede contener miembros de diferentes tipos, en una Misma zona de memoria.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+La declaración de una unión tiene la misma forma que la declaración de una estructura, excepto que en lugar de la palabra reservada "struct" se pone la palabra reservada "unión". Todo lo expuesto para las estructuras, es aplicable a las uniones, excepto la forma de almacenamiento de sus miembros.
+union tipo _union
+f
+declaraciones de los miembros J
+
+tipo_union es un identificador que nombra el nuevo tipo definido.
+
+Después de definir un tipo unión, podemos declarar una o más variables de ese tipo de la forma:
+
+union tipo_union [variable[, variable] ... ];
+
+Para referirse a un determinado miembro de la unión, se utiliza la notación:
+variable.miembro
+
+Para almacenar los miembros de una unión, se requiere una zona de memoria igual a la que ocupa el miembro más largo de la unión. Todos los miembros son almacenados en el mismo espacio de memoria y comienzan en la misma dirección. El valor almacenado es sobrescrito cada vez que se asigna un valor al mismo miembro o a un miembro diferente.
+
+Las uniones ofrecen una buena solución cuando se presentan datos alternativos en una misma estructura. Para ello podemos elegir dos estructuras distintas o una que englobe a ambas (union).
+Ejemplo:
+
+union
+
+[
+
+struct
+
+[
+
+int: a servicio;
+
+long nnomina;
+
+)
+
+struct
+
+[
+
+char f contrato: [10];
+int: rtcontrato;
+
+)
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+2.2.4.Punteros
+
+O AbacusNT 2021
+
+Un puntero es una dirección de memoria, es decir, la posición donde se guarda un dato en la memoria del ordenador. Puede verse como una variable que contiene la dirección de memoria de un dato o de otra variable que contiene al dato. Quiere esto decir, que el puntero apunta al espacio físico donde está el dato o la variable. Un puntero puede apuntar a un objeto de cualquier tipo, incluyendo estructuras, funciones etc. Los punteros se pueden utilizar para crear y manipular estructuras de datos, para asignar memoria dinámicamente y para proveer el paso de argumentos por referencia en las llamadas a funciones.
+
+Un puntero se declara igual que una variable, pero anteponiendo el operador de indirección (*) al identificador del puntero, el cual significa "puntero a". Un puntero siempre apunta a un objeto de un tipo particular. Un puntero no inicializado tiene un valor desconocido.
+
+tipo * var-puntero;
+
+tipo
+
+especifica el tipo del objeto apuntado; puede ser cualquier tipo,
+
+incluyendo tipos agregados.
+
+var-puntero nombre de la variable puntero.
+(Recordemos que el operador * devuelve el dato contenido en una dirección de memoria y que el operador 8% devuelve la dirección de memoria donde está quardado un dato)
+
+Ejemplo:
+
+int *pint;
+
+/* pint es un puntero a un entero */
+
+char *pnom; /* pnom es un puntero a una cadena de caracteres */
+
+double *p, *q/;* p y q son punteros a reales */
+El espacio de memoria requerido para un puntero, es el número de bytes necesarios para especificar una dirección máquina. En la familia de micros 8086, una dirección "near" (dirección con respecto a la dirección base del segmento) necesita 16 bits y una dirección "far" (dirección segmentada) necesita 32 bits.
+
+En C existe, entre punteros y arrays, una relación tal que, cualquier operación que se pueda realizar mediante la indexación de array, se puede realizar también con punteros.
+Para clarificar lo expuesto, observar el siguiente programa, realizado primeramente con arrays y a continuación con punteros:
+/* Escribir los valores de un array. Versión con arrays */ finclude <stdio.h>
+main()
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Static: 101: 1istall:=:124. 30: 18: 1630103 int ino, Tor tind: = 0; ind<cDbr ind++) Printr(MRa", listalind]); ) En este ejemplo, la notación utilizada para acceder a los elementos del array. estático, es la expresión: lista[ind]. A continuación, se expone la versión con punteros: /* Escribir los valores de un array. Versión con. punteros */ finclude <stdio.h> main() ( static int listal] = 124, 30»-15, 45, 341; int: ie for (find =:07: ind<5; ni++) PCrintECLa!, * [lista tino; ) Esta versión es idéntica ala anterior, excepto que la expresión para acceder a los elementos del array es: * (lista+ind). Esto deja constancia de que "lista" es la dirección de comienzo del array. Si a esta dirección le sumamos 1, o-dicho de otra manera si "ind" vale 1, nos situamos en el siguiente entero de la lista; esto es * (lista+1) y lista[1] representan el mismo valor. Un incremento de uno sobre una dirección equivale a avanzar no un byte, sino un número de bytes igual al tamaño de los objetos que estamos tratando. Según esto, hay dos formas de referirnos al contenido de un elemento de un array: *(array+indice) o array[indice] Puesto que *(lista+0) es igual que lista[0], la asignación: p = £lista[0] es la misma que la asignación p = lista, donde p es una variable de tipo puntero. Esto indica que la dirección de comienzo de un array es la misma que la del primer elemento. Por otra parte, después de haber efectuado la asignación p = lista, las siguientes expresiones dan lugar a idénticos resultados:
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+plind], *(p+ind), listafind], *(lista+ind)
+
+O AbacusNT 2021
+
+Sin embargo, hay una diferencia entre el nombre de un array y un puntero. El nombre de un array es una constante y un puntero es una variable. Esto quiere decir que las operaciones:
+
+lista = p olista++ no son correctas, y las operaciones
+
+p = lista o p++
+
+sí son correctas.
+
+Punteros a punteros. Se puede definir un array, para que sus elementos contengan en lugar de un dato, una dirección o puntero.
+Ejemplo: int a [10], al0]:= Ev; printfi"za", *af0]);
+
+Este ejemplo define un array de 10 elementos que son punteros a datos de tipo "int" y una variable entera "v". A continuación, asigna al elemento a[0], la dirección de "v" y escribe su contenido.
+
+Cuando cada elemento de un array es un puntero a otro array, estamos en el caso de una doble indirección o "punteros a punteros". La característica de poder referenciar un puntero con otro puntero, le da al lenguaje C una gran potencia y flexibilidad para crear estructuras complejas.
+
+Para especificar que una variable es un puntero a un puntero, se procede de la forma siguiente:
+
+tipo "variable;
+
+Ejemplo:
+
+int "pp;
+
+/* pp es un puntero a un puntero */
+
+Para escribir un programa utilizando la notación de punteros en lugar de la notación array, nos planteamos únicamente la cuestión de cómo escribir la expresión "tabla[f][c]", utilizando la notación de punteros. Pues bien, pensemos que un array de dos dimensiones es un array de una dimensión, donde cada elemento es a su vez un array de una dimensión.
+
+Si elegimos una fila, por ejemplo "tabla[1]", o en notación puntero "tabla+1", interpretamos esta expresión como un puntero a un array de 5 elementos; esto quiere decir
+que "tabla+1" es un puntero a un puntero, o que el contenido de "tabla+1", *(tabla+1), es la dirección del primer elemento de esa fila, "tabla[1][0]", o en notación puntero "*(tabla+1)+0". Las direcciones "tabla+1" y '*(tabla+1) coinciden, pero ambas expresiones tienen diferente significado. Por ejemplo:
+
+tabla+1+2 se refiere a la fila tabla[3] y
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+*(tabla+1) +2 se refiere al elemento tabla[1][2] *(*(tabla+1) +2) es el contenido del elemento tabla[1][2].
+
+O AbacusNT 2021
+
+La propiedad característica de las estructuras dinámicas es la facultad que tienen para variar su tamaño y hay muchos problemas que requieren de este tipo de estructuras. Esta propiedad las distingue claramente de las estructuras estáticas fundamentales (arrays y estructuras). Por tanto, no es posible asignar una cantidad fija de memoria para una estructura dinámica, y como consecuencia un compilador no puede asociar direcciones explícitas con las componentes de tales estructuras. La técnica que se utiliza más frecuentemente para resolver este problema consiste en realizar una asignación dinámica de memoria; es decir, asignación de memoria para las componentes individuales, al tiempo que son creadas durante la ejecución del programa, en vez de hacer la asignación durante la compilación del mismo.
+
+Cuando se asigna memoria dinámicamente para un objeto de un tipo cualquiera, se devuelve un puntero a la zona de memoria asignada. Para realizar esta operación disponemos en C de la función mallocí).
+
+finclude <stdlib.h> o <malloc.h>
+
+p = mallocít);
+
+Esta función asigna un bloque de memoria de t bytes y devuelve un puntero que referencia el espacio asignado. Si hay insuficiente espacio de memoria o si tes 0, la función retorna a un puntero nulo (NULL).
+
+Para liberar un bloque de memoria asignado por la función "malloc()", utilizaremos la función free().
+
+finclude <stdlib.h> o <malloc.h>
+
+free(void *p);
+
+2.3.
+
+Listas lineales
+
+Si deseamos una lista de elementos u objetos de cualquier tipo, originalmente vacía, que durante la ejecución del programa vaya creciendo y decreciendo elemento a elemento, según las necesidades previstas en el programa, entonces tenemos que construir una lista lineaeln la que cada elemento apunte o direccione el siguiente. Por este motivo, una lista lineal se la denomina también /ista enlazada.
+
+Para construir una lista lineal primero tendremos que definir la clase de objetos que van a formar parte de la misma. De una forma genérica el tipo definido será de la forma:
+
+typedef struct id tipo objeto;
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+struct id
+f
+/* declaración de los miembros de la estructura */ tipo objeto "siguiente; E
+
+Ejemplo:
+typedef struct datos elemento;
+
+struct datos
+
+(
+
+int dato;
+
+elemento *siguiente;
+
+)
+
+2.4.
+
+Pilas.
+
+Una pila es una lista lineal en la que todas las inserciones y supresiones (y normalmente todos los accesos), se hacen en un extremo de la lista. Un ejemplo de esta estructura es una pila de platos. En ella, el añadir o quitar platos se hace siempre por la parte superior de la pila. Este tipo de listas reciben también el nombre de listas LIFO (Last In First Out - último en entrar, primero en salir).
+2.5. Árboles
+
+Un árbol es una estructura no lineal formada por un conjunto de nodos y un conjunto de ramas. En un árbol existe un nodo especial denominado raíz. Un nodo del que sale alguna rama, recibe el nombre de nodo de bifurcación o nodo rama y un nodo que no tiene ramas recibe el nombre de nodo terminal o nodo hoja.
+Arboles binarios. Un árbol binario es un conjunto finito de nodos que consta de un nodo raíz que tiene dos subárboles binarios denominados subárbol izquierdo y subárbol
+derecho. Evidentemente, la definición dada es una definición recursiva, es decir, cada subárbol es un árbol binario.
+
+Esta definición de árbol binario, sugiere una forma natural de representar árboles
+binarios en un ordenador: debemos tener dos enlaces (izdo. y dcho.) en cada nodo, y una variable de enlace raíz que nos direcciona el árbol. Esto es:
+
+typedef struct datos nodo;
+
+struct datos
+
+10 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+í
+/* declaración de miembros */
+nodo *izdo;
+nodo *dcho;
++
+Si el árbol está vacío, "raíz" es igual a NULL; en caso contrario, "raíz" es un puntero que direcciona la raíz del árbol, e "izdo" y "dcho" son punteros que direccionan los subárboles izquierdo y derecho de la raíz, respectivamente.
+Hay varios algoritmos para el manejo de estructuras en árbol. Una idea que aparece repetidamente en estos algoritmos es la noción de recorrido de un árbol. Este es un método para examinar sistemáticamente los nodos de un árbol, de forma que cada nodo sea visitado solamente una vez.
+Pueden utilizarse tres formas principales para recorrer un árbol binario: "preorden", "inorden" y "postorden". Cuando se visitan los nodos en "preorden", primero se visita la raíz, después el subárbol izquierdo y por último el subárbol derecho. Cuando se visitan los nodos en "inorden", primero se visita el subárbol izquierdo, después la raíz y por último el subárbol derecho. Cuando se visitan los nodos en "postorden", primero se visita el subárbol izquierdo, después el subárbol derecho y por último la raíz.
+Evidentemente, las definiciones dadas son definiciones recursivas, ya que, recorrer un árbol utilizando cualquiera de ellas, implica recorrer sus subárboles empleando la misma definición.
+3. Funciones en C
+3.1.1.Funciones de usuario.
+Una función es una colección independiente de declaraciones y sentencias, generalmente enfocadas a realizar una tarea específica. Todo programa C consta al menos de una función, la función "main()". Además de ésta, puede haber otras funciones cuya finalidad es, fundamentalmente, descomponer el problema general en subproblemas más fáciles de resolver y de mantener. La ejecución de un programa comienza con la función "main()".
+Las funciones de usuario son las declaradas y definidas por el programador en el programa, aunque puede convertirlas en funciones de librería.
+Cuando se llama a una función, el control se pasa a la misma para su ejecución; y cuando finaliza, el control es devuelto de nuevo al módulo que llamó, para continuar con la ejecución del mismo a partir de la sentencia que efectuó la llamada.
+11
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+La definición de una función consta de la cabecera de la función y del cuerpo de la función. La sintaxis correspondiente es:
+[clase] [tipo] nombre ( [parámetros-formales])
+f
+[declaraciones]
+sentencias;
+
+clase
+
+Define el ámbito de la función, es decir, desde donde puede ser llamada. La clase puede ser: "extern" o "static":
+
+Una función "static" es visible solamente en el fichero fuente en el cual está definida; y una función "extern" es visible para todos los ficheros fuente que componen el programa. Por defecto, la clase de una función es "extern".
+
+tipo
+
+Indica el tipo del valor devuelto por la función. Puede ser cualquier tipo
+
+fundamental o tipo definido por el usuario. Por defecto, el tipo es "int".
+
+Una función no puede retornar un array o función, pero si puede retornar
+
+un puntero a un array o a.una función.
+
+nombre
+
+Es un identificador que indica el nombre de la función. Si el nombre va precedido por el operador asterisco (*), el valor devuelto por la función es un puntero.
+
+parámetros formales
+
+Componen la lista de argumentos de la función. Esta lista
+
+consta de un conjunto de variables con sus tipos, separadas por
+
+comas y encerradas entre paréntesis. Los parámetros formales
+
+son variables que reciben los valores pasados en la llamada a la
+
+función.
+
+Si no se pasan argumentos a la función, la lista de parámetros formales puede ser sustituida por la palabra clave "void".
+
+El cuerpo de una función está formado por una sentencia compuesta que contiene sentencias que definen lo que hace la función. También puede contener declaraciones de
+variables utilizadas en dichas sentencias. Estas variables, por defecto, son locales a la función.
+
+12 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Sentencia return. Cada función puede devolver un valor cuyo tipo se indica en la cabecera de función. Este valor es devuelto a la sentencia de llamada a la función, por medio de la sentencia "return", cuya sintaxis es la siguiente:
+return [ (expresión) ];
+Si la sentencia "return" no se especifica o se especifica sin contener una expresión, la función no devuelve un valor.
+La llamada a una función tiene la forma: [variable = ] expresión([Iparámetros-actuales]); - variable: especifica la variable donde va a ser almacenado el valor devuelto por la
+función. Notar que la llamada puede prescindir del valor devuelto por la función. - expresión: especifica una dirección que referencia a una función. Puede ser, una
+expresión que es evaluada a una dirección de una función, o simplemente un identificador que corresponde con el nombre de la función llamada. Esto significa que una función puede ser llamada a través de un puntero a una función.
+- parámetros-actuales: son una lista de expresiones separadas por comas. Las expresiones son evaluadas y convertidas utilizando las conversiones aritméticas usuales. Los valores resultantes son pasados a la función y asignados a sus correspondientes "parámetros formales". El número de expresiones en la lista, debe ser igual al número de parámetros formales, a no ser que se especifique un número variable de argumentos.
+La declaración de una función, denominada también "función prototipo", permite conocer el nombre, el tipo del resultado, los tipos de los parámetros formales y opcionalmente sus nombres. No define el cuerpo de la función. Esta información permite al compilador chequear los tipos de los parámetros actuales por cada llamada a la función. Una función no puede ser llamada si previamente no está definida o declarada. A esta regla hay una excepción: que la definición de la función se haga con anterioridad a la llamada.
+En el lenguaje C, los parámetros siempre se pasan por valor, esto es por copia de la variable. De esta forma se protege el contenido de la variable original y se impide que sea modificado.
+Sin embargo, también es posible pasar un puntero como variable (o incluso una dirección de variable usando el operador 8). Este método de paso de variable por dirección permite realizar en realidad lo que se conoce como paso de variable por referencia, ya que en este caso el valor original en memoria si se verá modificado en caso de ser alterado dentro de la función a la que se le pasa.
+13
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+3.2. Sentencias de preprocesador
+
+O AbacusNT 2021
+
+Las directrices para el preprocesador son utilizadas para hacer programas fuente fáciles de cambiar y de compilar en diferentes situaciones. Una directriz comienza con el símbolo + como primer carácter, distinto de blanco, en una línea, e indica al preprocesador una acción específica a ejecutar. Pueden aparecer en cualquier parte del fichero fuente, pero solamente se aplican desde su punto de definición hasta el final del programa fuente.
+
+Las instrucciones para el preprocesador son:
+
+tdefine terror relif if felse + Hifdef mifndef *pragma
+
+fimport -- mtundef
+
+finclude ftusing
+
+ftline
+
+mendif
+
+3.3.
+
+Librerías estándar
+
+Junto con los compiladores de C y C++, se incluyen ciertos archivos llamados bibliotecas más comúnmente librerías o bibliotecas. Las bibliotecas contienen el código objeto de muchos programas que permiten hacer cosas comunes, como leer el teclado, escribir en la pantalla, manejar números, realizar funciones matemáticas, etc.
+Hay un conjunto de bibliotecas (o librerías) que se incluyen con todos los compiladores de C. Sonlas librerías ANSI o estándar. Las bibliotecas están clasificadas por el tipo de trabajos que hacen, hay bibliotecas de entrada y salida, matemáticas, de manejo de memoria, de manejo de textos, etc.
+
+La declaración de librerías se debe hacer al principio de todo nuestro código, antes de la declaración de cualquier función.
+La sintaxis es la siguiente:
+
+include <nombre de la librería>
+
+3.4.
+
+Librería de funciones de usuario
+
+Un usuario puede crear sus propias librerías o utilizar librerías que no sean estándar del ANSI C. Para crear una librería de usuario basta con seguir estos pasos:
+
+1. Crear el archivo de cabeceras
+Creamos un archivo con extensión ".h" en el mismo directorio del código principal, éste archivo debe tener todos los prototipos de funciones y definiciones de tipos de datos de la librería.
+2. Crear el archivo del código de la librería
+
+14 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+El archivo del código de la librería, contiene incluye el archivo de cabecera que creamos anteriormente y además contiene el código de todas las funciones que fueron escritas en el archivo de cabecera. Lo almacenamos con extensión ".c".
+Se puede guardar una copia de la librería (fichero .h y .c) directamente en la carpeta "include" del compilador. Esto permitirá llamar a la librería desde cualquier código como si fuese una librería estándar.
+3. Llamar a la librería
+Después, se puede utilizar la librería como si fuese una librería estándar. Para llamar a la librería usamos la instrucción tinclude <libreria.h>
+
+4. Punteros a funciones
+
+Igual que sucedía con los arrays, el nombre de una función representa la dirección de comienzo de la función; por lo tanto, puede ser utilizado para pasarlo a funciones, colocarlo en arrays, etc.
+
+Para declarar un puntero a una función se procede así:
+
+tipo (*p_identif());
+
+tipo
+
+es el tipo del resultado devuelto por la función.
+
+p_identif
+
+identifica a una variable de tipo puntero. Esta variable recibirá un puntero a una función, dado por el propio nombre de la función.
+
+En el siguiente ejemplo, se define un puntero "p" a una función. A continuación, se asigna a "p" la dirección de la función "escribir" y se llama a la función mediante la sentencia:
+CP) (5);
++include <stdio.h>
+
+void escribir(int);
+
+main()
+
+( Vela: (40): (1iNnEJ
+
+Fo: es: un phrtero ana: Función:
+
+Pp: =: escribir; /*p:= dirección: de la: función: *,
+
+E*DNNES
+
+/* llamada a la función */
+
+void escribir(int a) /* función escribir */
+
+ETIiOLE (AND, Ez
+
+15 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+El nombre de una función representa la "dirección" de comienzo de la misma.
+
+4.1.
+
+Rutinas en lenguaje ensamblador
+
+Pensando en C, el lenguaje ensamblador será útil para:
+
+--- Escribir funciones en lenguaje ensamblador.
+--- Incrementar la velocidad en ciertas secciones de código.
+- Llamar a rutinas del núcleo del sistema operativo con la instrucción INT. Esto nos permitirá controlar los periféricos distintos de los estándares de entrada y salida.
+- Crear rutinas residentes.
+
+Una rutina de ensamblador, escrita en línea con las sentencias C que forman el programa, va precedida por la palabra clave _asm. La palabra _asm llama al ensamblador; puede aparecer en cualquier lugar válido para una sentencia C, e irá seguida por una instrucción en ensamblador, o por un grupo de instrucciones en ensamblador encerradas entre llaves.
+
+5. Gráficos en C
+*Este apartado es opcional en el temario PES y obligatorio en el temario SAI
+El tratamiento de gráficos que se estudia a continuación es para los compiladores C de BORLAND. Aunque puede haber diferencias con otros compiladores, siempre existirán funciones similares si el compilador incluye una interfaz gráfica. Estas variaciones son debidas a que en el standard C no se contemplan los gráficos.
+
+Antes de poder utilizar cualquier función gráfica hay que cambiar el modo de la pantalla, de modo texto a modo gráfico. Se utiliza la función initgraph() para cambiar el modo de vídeo. Tiene el siguiente formato:
+initigraph (int far *drivergrat, int far *modograf, char far *viadriver);
+El argumento drivergraf le indica a initigraph() qué controlador (driver) gráfico es necesario cargar para el adaptador gráfico que vamos a utilizar. Si este argumento es igual a 0, se llama a la función detectgraph() automáticamente. Esta función comprueba el hardware de su equipo y selecciona la mayor resolución gráfica que pueda utilizar.
+El argumento modografindica el modo gráfico que va a utilizar.
+El argumento viadrivelre indica a initigraph() dónde puede encontrar los ficheros de los controladores gráficos. Si este argumento es NULL, los ficheros de los controladores gráficos deberán estar en el directorio actual.
+
+16 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+Cuando se haya acabado de trabajar en modo gráfico, podemos llamar a la función closegraph() para volver al modo texto. Esta función libera cualquier memoria que hubiera sido reservada por las funciones gráficas. La función closegraph() sale del modo gráfico y vuelve al modo texto que estaba siendo utilizado cuando se llamó a la función initigraph().
+La programación gráfica es sencilla si se utiliza Borland C++. Gracias a la librería BGI (Borland Graphics Interface), Borland ha realizado todo el trabajo difícil que envuelve a la programación gráfica.
+
+Las formas que se pueden dibujar con las funciones de la librería BGI se dividen en dos grandes grupos: objetos sin rellenar y objetos rellenos. El interior de un objeto sin rellenar es del mismo color que el fondo, sólo se ven los límites exteriores del objeto. El interior de un objeto relleno es de un color que se ha especificado al llamar a la función.
+
+En la librería BGI se pueden encontrar las siguientes funciones de dibujo para objetos sin rellenar:
+
+- line()
+
+Dibuja una línea.
+
+- linerel()
+
+Dibuja una línea a una distancia relativa a la posición actual.
+
+- lineto()
+
+Dibuja una línea de la posición actual a otra que se la especifique.
+
+- rectangle()
+
+Dibuja un rectángulo.
+
+- drawpoly() Dibuja un polígono.
+
+- arc()
+
+Dibuja un arco.
+
+- circle()
+
+Dibuja un círculo.
+
+- ellipse()
+
+Dibuja una elipse.
+
+El segundo gran grupo de este tipo de funciones lo componen las funciones que dibujan objetos rellenos. Estas funciones dibujan objetos que se rellenan con un modeloy un color seleccionado. Las siguientes funciones dibujan objetos rellenos:
+
+- bar()
+
+Dibuja y rellena una barra bidimensional.
+
+- bar3d()
+
+Dibuja y rellena una barra tridimensional.
+
+- fillellipse() Dibuja y rellena una elipse.
+
+- fillpoly()
+
+Dibuja y rellena un polígono.
+
+- pieslice() Dibuja y rellena un sector de un diagrama de tarta.
+
+17 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+- sector() - floodfill()
+
+O AbacusNT 2021
+Dibuja y rellena un sector de un diagrama elíptico de tarta. Rellena una región limitada.
+
+6. Conclusión
+
+Los tipos complejos de datos son los que se crean a partir de otros. Tienen gran importancia en C. Entre ellos podemos destacar las tablas o arrays, las cadenas de caracteres, las estructuras y los guiones.
+
+Uno de los elementos más difícil de comprender y manejar en C es el puntero. Sin embargo, su uso nos permitirá diseñar estructuras dinámicas cuya dimensión no es fija y cuyo uso es imprescindible en ciertas aplicaciones.
+
+6.1.
+
+Relación del tema con el sistema educativo actual
+
+Este tema puede ser desarrollado en los siguientes módulos formativos (para atribución docente de PES)
+
+e Bachillerato -- Tecnologías de la Información y la Comunicación |! (PES) * GS- GS -- DAW -- Desarrollo Web en Entorno Servidor DAW/DAM -- Programación
+(PES)
+
+Aunque los profesores de SAl no tienen una atribución docente en ningún módulo con aplicación directa del tema, siempre es probable que se diseñe algún pequeño programa en clase, para lo que recurrir a la notación de pseudocódigo o de ordinograma sería un recurso esclarecedor.
+
+7. Bibliografía
+e Introduction to Java Programming and Data Structures, Comprehensive Version. Y. Daniel Liang. Pearson, 11* edición. 2017.
+e Java9. Francisco Javier Moldes Teo. Anaya. 2017. e Introducción a la computación. J, Glenn Brookshear, Pearson, 11? edición. 2012 * Fundamentos de programación. Algoritmos, estructuras de datos y objetos. Luis
+Joyanes Aguilar, McGraw-Hill, 4* edición. 2008. e Langsam, Augenstein y Tanembaum: "Estructuras de Datos con C y C++", Prentice-
+Hall 1997 e Prieto A., Lloris A. y Torres J.C.: Introducción a la Informática, 4% ed (2006) McGraw-
+Hill * Lenguajes de programación, principios y práctica. 2* Ed (2004). Kenneth C.Louden
+
+18
+
+

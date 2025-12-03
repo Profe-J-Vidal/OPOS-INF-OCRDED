@@ -1,0 +1,465 @@
+﻿Funciones y servicios del nivel de enlace. Técnicas. Protocolos.
+TEMA 64
+ABACUS INT
+Oposiciones 2021
+
+Índice
+1. introducción al nivel de enlace 2. Nivel de enlace de datos 3. El enlace de datos
+31. Definición 3.2. . Configuraciones de enlace de datos 3.3. 1Tipode estaciones 4. Fases para el intercambio de información 5. Funciones del nivel de enlace 6. Servicios del nivel de enlace 7. Protocolos 7.1. . Protocolos orientados a carácter 7.2. . Protocolos orientados a bit
+7.2.1. Protocolo HDLC 7.2.2. Protocolo SDLC 7.2.3. Protocolo DDCMP
+8. Conclusión. 8.1. Relación con el Curiculum
+9. Bibliografía
+
+O AbacusNT 2021
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+1. Introducción al nivel de enlace
+
+O AbacusNT 2021
+
+La irrupción y el desarrollo de las nuevas tecnologías están conformando una serie de cambios estructurales en los que la informática y más concretamente las redes de ordenadores, permiten un mundo más globalizado, donde cualquier persona puede acceder a la misma información en el mismo tiempo.
+Para conseguir que la comunicación e interconexión de los diferentes equipos que forman parte de una red independientemente del hardware utilizado, existen varios modelos de referencia, de entre los que destaca el modelo OSI (Open System Interconnect) de ISO (International Standard Organization) por haber sido desarrollado de una forma teórica y concienzuda y por su interesante aspecto pedagógico, aunque existan grandes problemas a la hora de llevarlo a la práctica.
+El objetivo del nivel de enlace es el de mejorar la transmisión de datos especificada por el nivel físico, proporcionando fiabilidad. Para ello, los protocolos de este nivel, se encargan de iniciar y finalizar una transmisión de bits, así como de corregir los errores que se produzcan durante la misma. Estos protocolos pueden ser de tres tipos: orientados a carácter, orientados a bloque, y orientados a bit.
+
+Además, en el nivel de enlace se distinguen dos subniveles:
+
+e MAC (control de acceso al medio): determina la forma en que varias máquinas acceden al mismo medio de conexión compartido.
+
+e LLC (control de enlace lógico): se realiza la composición de tramas, el control de flujo y la gestión de errores.
+
+2. Nivel de enlace de datos
+El nivel de enlace de datos detecta y corrige los errores que ocurren en el nivel físico, y así proporciona una línea libre de errores de transmisión al nivel de red. Para ello trocea los datos de entrada en tramas de datos, los transmite secuencialmente, y procesa las tramas reconocidas.
+Dado que está muy cerca del nivel físico, existen múltiples protocolos de enlace de datos con objeto de asegurar un uso eficiente y efectivo de las distintas tecnologías de transmisión.
+Los protocolos de nivel de enlace definen reglas para establecer y liberar un enlace de datos, controlar la correcta transferencia de información y recuperarse de anomalías.
+El nivel de enlace proporciona las facilidades que se detallan a continuación:
+e El nivel de enlace proporciona una o más conexiones de enlace de datos entre dos entidades de red cooperantes. Esta conexión se establece y libera dinámicamente.
+e Intercambio de unidades de servicio de enlace de datos: El nivel de enlace permite el intercambio de unidades de datos de servicio de enlace de datos a través de una conexión de enlace de datos y mantiene la integridad de las unidades intercambiadas. El tamaño
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+puede estar limitado por la relación entre la tasa de error de la conexión física y la capacidad de detección de error del nivel de enlace. e identificadores de extremo: Si es necesario, el nivel de enlace proporciona identificadores de punto extremo de conexión de enlace de datos que pueden ser utilizados por una entidad de red para identificar una conexión. * Secuenciamiento: Cuando se solicita, el nivel de enlace mantiene la integridad de la secuencia de las unidades de datos transferidas. e Notificación de error: El nivel de enlace proporciona notificación de error a la entidad de red cuando detecta un error irrecuperable. e Control de flujo: Cada entidad de red puede controlar dinámicamente (hasta un máximo acordado) la velocidad a la que recibe unidades de datos de servicio desde.una conexión de enlace de datos.
+
+3. El enlace de datos
+
+3.1.
+
+Definición
+
+El enlace de datos puede definirse como el conjunto de dos componentes conectados por un circuito de emisión de datos, es decir:
+
+Un enlace de datos es el conjunto de estaciones terminales con sus circuitos de datos asociados, que constituyen un sistema que permite el intercambio, de información entre dichos ETD (Equipos de Transmisión de Datos).
+
+3.2.
+
+Configuraciones de enlace de datos
+
+-
+
+Enlace punto a punto:
+
+Es la configuración básica en la que sólo participan dos ETD.
+
+-
+
+Enlace multipunto:
+
+Cuando se conectan varios terminales a un sistema central.
+
+4. Fases para el intercambio de información
+
+Para lograr el intercambio de información entre las estaciones a través del enlace podemos considerar las fases siguientes:
+
+a)
+
+Conexión del circuito. Obtención de un circuito físico que conecta las estaciones. En el caso
+
+de líneas conmutadas comprende todos los procesos necesarios para el establecimiento del circuito
+
+(marcación, conmutación, etc.). En el caso de línea dedicada, esta fase no será necesaria.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+b)
+
+Establecimiento del enlace lógico. Comprende los procesos necesarios para poder iniciar la
+
+transferencia de datos a través de un circuito físico ya establecido. La estación que quiera iniciar la
+
+transferencia deberá comprobar si la otra está dispuesta, etc. Durante esta fase la información
+
+intercambiada por el enlace es información de control generada en ambas estaciones.
+
+c)
+
+Transferencia de datos. Comprende todos los procesos necesarios para lograr la
+
+transferencia de mensajes de una estación a otra, Normalmente también habrá intercambio de
+
+información de control asociada a dicha transferencia, como por ejemplo redundancia, validaciones,
+
+etc.
+
+d)
+
+Terminación. Durante esta fase tiene lugar la liberación de los recursos asociados a la
+
+transferencia de información (buffers en las estaciones, etc.).
+
+e)
+
+Desconexión del circuito. Comprende los procesos de liberación del circuito.
+
+Las fases de conexión y desconexión del circuito son competencia del nivel físico.
+
+5. Funciones del nivel de enlace
+
+Para alcanzar el objetivo fundamental del control del enlace de datos, las entidades del nivel de enlace deberán hacer frente a los requerimientos de los medios de transmisión, por una parte, y por otra, a los requerimientos de los usuarios. Estos requerimientos que algunas veces están en conflicto definen las funciones que deben realizar las entidades del nivel de enlace en ambas estaciones.
+
+Para la realización de dichas funciones las entidades deben intercambiarse información. Los protocolos del nivel de enlace son un conjunto de reglas y formatos (semánticos y sintácticos) que definen de forma precisa al comportamiento de las entidades en la comunicación para la realización de las funciones.
+
+Se han identificado un conjunto de funciones específicas del nivel de enlace. Dichas funciones son comunes a todos los protocolos del nivel de enlace, pero la manera en que son realizadas varía con cada protocolo en particular.
+
+A continuación, se comentan estas funciones.
+
+5.1,
+
+Gestión del enlace
+
+Esta función incluye las actividades relacionadas con la activación y desactivación de procesos estadísticos, monitorización, etc.
+
+La función de iniciación comprende los procesos necesarios para activaerl enlace sobre uno o varios circuitos físicos ya establecidos. El transporte de los bits por el circuityo la sincronización de los bits son responsabilidad del nivel físico.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+La inicialización implica normalmente el intercambio de tramas de control con el fin de establecer la disponibilidad de las estaciones para recibir o transmitir información.
+Los procesos de identificación son necesarios para seleccionar o conocer un receptor o un transmisor en particular, de entre los que pueden estar presentes en una configuración multipunto o de los accesibles a través de líneas conmutadas. Esta identificación suele hacerse mediante la dirección del nivel de enlace. El proceso de identificación puede requerir también el intercambio Ce parámetros que describan las características de las estaciones.
+Una vez finalizado el intercambio de información, el enlace que se activó en la fase de inicialización debe ponerse en reposo. Las funciones de terminación implican mantener el enlace activo hasta que todos los datos se hayan recibido bien y a continuación liberar el enlace desasignando los recursos en las estaciones.
+La función de sincronización comprende los procesos necesarios para adquirir, mantener y si es necesario recuperar la sincronización de carácter u octeto.
+Se necesitan procedimientos de coordinación para solucionar o evitar situaciones conflictivas en la utilización del enlace por las estaciones, sobre todo en la fase de establecimiento. Se utilizan dos métodos básicos de coordinación de la comunicación: centralizado y contienda.
+e Centralizado. Una de las estaciones es la principal o maestra y tiene la responsabilidad del intercambio de información. La estación secundaría, si tiene datos que enviar, no puede tomar la iniciativa, debe esperar a que se los pida la estación primaria. En función del sentido del flujo de información, el procedimiento se denomina selección cuando los datos van desde la principal al secundario, y sondeo cuando la principal pide datos a la secundaria. En el caso de configuraciones multipunto se emplean varios métodos de sondeo. o Sondeo por lista. La estación principal tiene una lista de todas las estaciones secundarias y van enviando sistemáticamente órdenes de sondeo a cada una de ellas. Cuando alguna tiene información que enviar, contesta afirmativamente y empieza la transferencia. Si no tiene información contesta negativamente. o Sondeo con prueba. Cuando la actividad de los terminales es baja, el sondeo por lista introduce mucho proceso adicional dedicado a las órdenes y respuestas de sondeo. Utilizando sondeo con prueba se reúnen las estaciones secundarias en grupos de tal forma que cada secundaria conoce dos direcciones: su propia dirección y la del grupo. La estación principal sondea por grupos y al recibir respuesta afirmativa de un grupo, pasa a hacer un sondeo individualizado de cada estación de dicho grupo.
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+o Sondeo circular. La estación principal inicia el sondeo de todas las estaciones secundarias enviando una orden a la primera estación secundaria del enlace. Esta, si no tiene datos, envía dicha orden de sondeo a la siguiente estación secundaria del enlace y así sucesivamente. La última estación termina el ciclo enviando la orden de sondeo a la estación principal. Cuando una estación tiene datos que enviar acaba el ciclo de sondeo. Posteriormente la principal inicia otro ciclo de sondeo a partir de esta estación, o alternativamente, la estación secundaria, después de enviar los datos, envía la orden de sondeo a la secundaria siguiente.
+e Contienda. Se suele emplear en configuraciones punto a punto y las dos estaciones pueden iniciar la actividad en el enlace sin permiso de la otra. Habrá que prever mecanismos para salir de situaciones de colisión.
+
+5.2.
+
+Control de flujo
+
+El receptor necesita disponer de facilidades para regular el ritmo de envío de tramas desde el transmisor con el fin de no verse inundado. A estas facilidades se las conoce como técnicas de control de flujo y garantizan que cuando el transmisor envía tramas, el receptor siempre dispone de recursos (memorias o capacidad de proceso) para recibirlas.
+
+Básicamente se emplean tres técnicas de control de flujo:
+
+a)
+
+Parada y espera. El transmisor sistemáticamente después de enviar cada trama se para y
+
+espera una señal desde el receptor para poder enviar otra trama.
+
+b)
+
+Parada y arranque o frenado brusco. El receptor envía una señal hacia el transmisor
+
+indicándole que no está dispuesto a recibir más tramas por haber entrado en saturación.
+
+Posteriormente le enviará otra señal de arranque cuando salga de saturación, para indicarle que ya
+
+puede seguir enviando tramas.
+
+c)
+
+Ventana deslizante. El transmisor dispone de autorización en cada
+
+cual puede ocupar de forma continua el enlace. El receptor irá renovando las autorizaciones al transmisor de acuerdo con su estado.
+
+5.3.
+
+Entramado
+
+La transmisión de tramas excesivamente. largas a través de medios de comunicación ruidosos no será eficaz debido a los errores de transmisión,
+por lo que puede ser necesario utilizar un mecanismo de segmentación en transmisión que distribuya un mensaje del nivel superior en varias tramas de nivel de enlace. En recepción necesitará el correspondiente mecanismo de ensamblaje.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Por otra parte, el empleo de tramas cortas trae consigo la utilización poco eficiente de la capacidad de transmisión del enlace, por lo que podrá pensarse en utilizar la técnica de bloqueo para concatenar varios mensajes cortos de nivel superior en una única trama.
+
+Se entiende por delimitación o sincronización de trama la capacidad de discernir dónde empieza y termina cada trama en la ristra de bits u octetos recibidos. Básicamente se emplean.tres formas básicas de sincronización de trama:
+
+a)
+
+Principio y fin. Se utilizan caracteres específicos que identifican el principio y fin de la trama.
+
+b)
+
+Principio y cuenta. Se emplea un carácter específico que identifica el principio de la trama,
+
+y a continuación de éste un contador, que indica el número de caracteres W octetos de dicha trama.
+
+c)
+
+Guion. Se emplea una agrupación específica de bits que-sirve para identificar tanto el
+
+principio como el fin de la trama, de tal forma que un único guion puede servir como fin de una
+
+trama y principio de la siguiente.
+
+Se dice que un protocolo es transparente si no impone ninguna restricción al nivel superior, en cuanto al empleo de cualquier combinación de bits para formar los caracteres U octetos. Como normalmente existirá conflicto respecto a los caracteres u octetos empleados en el protocolo para funciones de control, se necesita emplear en el nivel de enlace mecanismos que garanticen la transparencia.
+
+5.4.
+
+Gestión de errores
+
+El nivel físico se encarga del transporte de los bits entre las estaciones del nivel de enlace, pero no evita los errores de transmisión. Por tanto, para garantizar la entrega fiable de los mensajes al nivel superior, es necesario establecer en el nivel de enlace los mecanismos adecuados que permitan detectar cuando ha habido errores en una trama y posteriormente recuperarse de los mismos.
+Los métodos empleados para saber si se dan errores de transmisión en una trama se basan en añadir ciertos bits de redundancia en cada trama calculados en el transmisor según una determinada regla. El receptor con la misma regla calcula los bis de redundancia y los compara con los recibidos: si no coinciden, ha habido error de transmisión.
+Existen básicamente tres técnicas para recuperarse de los errores: la técnica FEC (Forward Error Control), control directo de errores, y la técnica ARQ (Automatic Repeat request), petición automática de retransmisión y técnica de control del eco.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+a)
+
+Técnica FEC. La regla o método de codificación empleado permite detectar y corregir los
+
+errores en el receptor.
+
+b)
+
+Técnica ARQ. Se utiliza un método de codificación que únicamente se conforma con detectar
+
+si habido errores, y la recuperación de los mismos se logra retransmitiendo la trama. Para evitar la
+
+pérdida o duplicación de tramas en el receptor provocadas por los errores de transmisión y las
+
+retransmisiones, es necesario numerar secuencialmente cada trama.
+
+c)
+
+Técnica de control del eco. Se utiliza principalmente en transmisiones asíncronas orientadas
+
+a carácter, por lo que no encaja en el entorno de protocolos de nivel de enlace; sin embargo, la
+
+comentamos aquí porque, aunque su campo de aplicación es el de acceso de terminales sencillos a
+
+ordenadores remotos, todavía se emplean estos procedimientos en el acceso de terminales
+
+arrítmicos a las redes de conmutación de paquetes. El termina, después de enviar cada carácter,
+
+recibe desde el ordenador o la red el eco del mismo, por lo que conoce si ha habido errores de
+
+transmisión en mismo y puede actuar en consecuencia.
+
+La capacidad de la técnica FEC se limita a la corrección de dos o tres errores por trama como mucho, porque su utilización se restringe a entornos donde los errores de transmisión se dan aleatoriamente y su ritmo suficientemente bajo. A veces solamente se dispone de esta técnica de control de errores debido a que la transmisión es simplex, por ejemplo, en aplicaciones militares en las que el receptor no quiere que se detecte presencia, o en transmisiones espaciales donde el retardo de propagación es excesivamente grande (caso de una sonda a Marte o a Venus).
+
+La técnica ARQ requiere la utilización de circuitos semidúplex o dúplex y es menos costosa en cuanto a recursos para codificación, decodificación y bits de redundancia, por lo que es la que habitualmente se emplea en transmisión de datos entre equipos informáticos. Además, se da otra circunstancia favorable a la utilización esta técnica y es que, con la infraestructura de telecomunicación existente en la actualidad, los errores de transmisión tienden a producirse en ráfagas.
+
+Esta función incluye todos los procesos requeridos para detectar y recuperarse de situaciones anormales como: ausencia de respuesta (por pérdida de la misma o por silencio del receptor), trama inválida, enlace desconectado y muchos otros sucesos no previstos y que pueden ocurrir durante el intercambio de información por el enlace.
+Los mecanismos que habitualmente incorporan los protocolos para realizar estas funciones son temporalizadores para establecer plazos de espera (timeout) y contadores para limitar el número de reintentos.
+6. Servicios del nivel de enlace
+La capa de enlace provee servicios a la capa de red, que pueden variar de unos sistemas a otros. Hay tres posibilidades:
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+6.1.
+
+Servicio sin conexión y sin confirmación
+
+La máquina origen transmite tramas independientes a la máquina destino, sin que ésta proporcione confirmación. No hay un establecimiento previo de la conexión ni una liberación de la misma. Los problemas surgen si se pierden tramas, al no existir confirmación, no tenemos garantías de que haya sido recibida y por tanto no será retransmitida.
+
+Este tipo de servicio es se utiliza cuando la tasa de error es muy baja, o cuando la velocidad de transmisión es prioritaria sobre los errores de la misma, como es el caso del streaming de video..
+
+6.2.
+
+En el servicio sin conexión y con confirmación
+
+Seguimos sin emplear conexión , pero con la ventaja de que al existir confirmación se garantiza la llegada de datos al receptor y en el orden correcto. Si se pierde la confirmación, la trama se retransmite varias veces.
+
+6.3.
+
+El servicio orientado a conexión
+
+Con este servicio, las máquinas origen y destino establecen una conexión antes de trasmitir datos. Cada una de las tramas se numera, y la capa de enlace se encarga de garantizar que todas las tramas enviadas son recibidas y en el orden correcto. Una vez finalizada la transmisión, se libera la conexión.
+
+7. Protocolos
+
+Los protocolos del nivel de enlace se encargan de la correcta transferencia de información entre dos equipos adyacentes.
+
+Podemos hablar de-
+
+-
+
+Protocolos orientados a carácter.
+
+-
+
+Protocolos orientados a bit.
+
+ze:
+
+Protocolos orientados a carácter
+
+Uno de los protocolos más ampliamente usados por la industria es el Binary Syncronous Comunications, conocido como BSC o BISYNC. Este es un protocolo orientado al carácter, intriínsicamente Semi-Dúplex, aunque en muchas ocasiones el medio de transmisión sea DúplexTotal.
+
+Puede ser usado tanto en circuitos punto a punto, como multipunto, bien con enlaces
+
+permanentes o a través de la red telefónica conmutada.
+
+- Sincronización. Es necesario que el emisor y el receptor estén perfectamente sincronizados, para que este último pueda identificar correctamente cada uno de los caracteres. Para ello, inicialmente
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+se envía uno o más caracteres específicos de sincronización, denominados "SYN" o "SINC" (Synchronization Character), que permiten la correcta interpretación de los caracteres sucesivos.
+
+En recepción, el tiempo de espera máximo suele ser de 3 segundos, y éste es el máximo que espera la estación hasta recibir respuesta. Caso de no llegarle, esto supone la existencia de alguna anomalía en el enlace, desconectándose temporalmente del mismo.
+
+Asimismo, caso de estar usando la red conmutada, se suele fijar un tiempo de 20 segundos, al cabo de los cuales se desconecta el sistema si no existe actividad alguna.
+
+Un caso muy particular en el protocolo es que queramos enviar información que no representa caracteres, por ejemplo, el envío de un programa; en este caso, algunas combinaciones de ceros y unos pueden coincidir con los caracteres de control, pudiendo ser mal interpretados. De ser así, se contempla el envío en "modo-Transparente", consistente básicamente en preceder cada carácter verdadero de control por el carácter DLE (Data Link Escape).
+
+7.2.
+
+:
+
+Protocolos orientados a bit
+
+Conforme se fue ampliando el uso de terminales interactivos, y se amplió la oferta de enlaces FullDúplex, se presentó la necesidad de desarrollar nuevos protocolos que rentabilizasen el uso de los medios disponibles.
+
+Básicamente, las necesidades eran las siguientes:
+
+-
+
+Poder transmitir datos en ambos sentidos simultáneamente.
+
+-
+
+Posibilidad de varios mensajes en el mismo canal.
+
+-
+
+Protocolo válido canto para R.A.C., Halfduplex y multipunto, así como para líneas P.
+
+-
+
+P. y Full-Dúplex.
+
+-
+
+Un método potente y fiable de detección y corrección de errores.
+
+Esta última necesidad es quizá la más difícil de conseguir, puesto que se puede dar el caso de que un mensaje erróneo aparezca como bueno. Todos los esfuerzos se dedicaron a conseguir la máxima eficiencia en la detección de errores, pues existen aplicaciones tales como las militares o las bancarias, en las que es imprescindible conseguir una correcta transmisión y tener la certeza absoluta de que ha sido así.
+
+7.2.1. Protocolo HDLC
+
+Al principio de la década de los 70, se adoptó como un estándar internacional por el ISO, el protocolo HDLC (High-level Data Link Control).
+
+En cualquier enlace, existen al menos 2 terminales, siendo una de ellas responsable de él y la que genera los comandos para su control, ésta se denomina la "estación primaria.". La otra se denomina "estación secundaria", no siendo necesariamente la estación primaria la que inicia el diálogo.
+
+Una diferencia fundamental con respecto al protocolo BSC y que se observa inmediatamente al comparar ambas tramas, es que mientras en este último la longitud del campo de información es
+
+10 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+fija y está perfectamente determinada, no ocurre así en el primero, pudiendo ser de cualquiera y estando únicamente limitada por razones de seguridad. Es decir, la máxima cantidad de "bits" que se espera lleguen sin errores, debido al canal de comunicaciones.
+
+Los dos FLAGS que delimitan la trama, actúan como puntos de referencia para situar el campo de dirección y de chequeo de la transmisión. Caso de dos tramas consecutivas, el último "flag" de la primera constituye el primer "flag" de la segunda; esto es totalmente válido puesto que el protocolo HDLC no usa caracteres de una longitud fija, sino que se basa en los bits individualmente, por lo combinación 01111110 puede ser reconocida en todo momento. El campo de dirección constituido por 8 bits, designa la estación secundaria a la que se dirige el mensaje.
+
+El campo de control, constituido también por 8 bits, puede tener tres formatos: de "información", de "supervisión" y "no numerado".
+
+El formato de información se usa para la transmisión de datos, y es el único de los tres que utiliza tramas de secuencia numeradas.
+
+El formato de supervisión, usado conjuntamente con el de información, inicia y controla la información.
+
+El formato no numerado se usa para fijar los modos de operación, inicialización de las estaciones, etc...
+
+El campo de información, como ya se ha comentado anteriormente, puede tener cualquier secuencia de bits, y utilizar cualquier código, aunque en la práctica se suelen utilizar los ya comentados.
+
+El campo de chequeo, FCS (France Check Sequence) o CRC son los ya comentados, estando perfectamente definidos por el CCITT, y constando de 16 bits. Puesto que el campo de información puede ser de cualquier longitud, el último Flag define a los 16 bits anteriores como el FCS.
+
+Se define como una trama no-válida, aquélla que contiene menos de 32 BITS entre flags, o que no está delimitada por ellos. Estos son ignorados, en contraste con los que contienen un FCS erróneo que requieren un NAK.
+
+7.2.2. Protocolo SDLC
+
+El protocolo SDLC (Synchronous Data Link Control), usado dentro del de IBM, es equivalente al HDLC, pero con algunas excepciones:
+
+-
+
+El campo de información debe ser múltiplo de 8 bits.
+
+-
+
+Contiene comandos adicionales.
+
+Puesto que este protocolo puede dar confirmación a varias tramas simultáneamente, y además por ser Full-Dúplex, consigue una alta eficiencia en la utilización de la línea, consiguiendo lo que el usuario pretende. A esto se debe la gran difusión que tiene, y su aceptación por otros fabricantes de ordenadores y terminales, convirtiéndose en un estándar internacional.
+
+11 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+7.2.3. Protocolo DDCMP
+
+O AbacusNT 2021
+
+Casi al mismo tiempo que se desarrolló el protocolo SDLC en IBM, surgieron intentos, por parte de otros grandes fabricantes de sistemas, de cubrir la demanda existente entre los usuarios que necesitaban protocolos más eficaces.
+
+Uno de los que tuvieron éxito fue el de DDCMP (Digital Data Communications Message Protocol) desarrollado por DEC.
+
+La diferencia fundamental de éste con respecto al HDLC y SDLC es que podía utilizarse con los equipos ya existentes y tanto en líneas síncronas como asíncronas.
+
+Este protocolo es más bien orientado al carácter que al bit, y es de uso muy general; se puede usar en transmisiones síncronas o asíncronas, en half o fullduplex, en serie o en paralelo, punto a punto o multipunto, etc.... aunque la mayoría de los que utilizan un protocolo son.asíncronoys Half-dúplex.
+
+Del estudio de los protocolos anteriores se deduce que la mayor complicación reside en el hecho de ser transparentes a la información, evitando posibles combinaciones de características que se interpreten erróneamente sin control.
+
+El DDCMP se basa en llevar la cuenta de caracteres, resolviendo de esta manera la transparencia sin necesidad de uso del DLE u otros caracteres de control.
+
+En éste, la parte de la trama que precede al campo de la información no sólo es opcional, sino que constituye la esencia del mismo protocolo;-tanto es así que esta parte genera su propio CRC, denominado CRC-2.
+
+Los mensajes que contienen la información, y no sólo caracteres de control levan un segundo CRC, denominado CRC-2.
+
+Cabe destacar que el campo de información puede estar constituido por hasta 16.363 caracteres de 8 bits, pudiéndose enviar-hasta 255 mensajes sin necesidad de recibir confirmación (ACK); una característica muy importante sobre todo en círculos que presentan un gran retardo. Tal es el caso de las transmisiones vía satélite.
+
+8. Concitasión.
+El nivel de enlace de datos (en inglés: data link level) o capa de enlace de datos, es la segunda capa del modelo OSI,1) es responsable de la transferencia fiable de información a través de un circuito de transmisión de datos. 2) recibe peticiones de la capa de red y utiliza los servicios de la capa física.
+El objetivo de la capa de enlace es conseguir que la información fluya, libre de errores, entre dos máquinas que estén conectadas directamente (servicio orientado a la conexión). Para lograr este objetivo tiene que montar bloques de información (llamados tramas en esta capa), dotarles de una dirección de capa de enlace (Dirección MAC), gestionar la detección o corrección de errores, y
+
+12 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+ocuparse del "control de flujo" entre equipos (para evitar que un equipo más rápido desborde a uno más lento).
+
+uando el medio de comunicación está compartido entre más de dos equipos es necesario arbitrar el uso del mismo. Esta tarea se realiza en la subcapa de control de acceso al medio.
+
+Dentro del grupo de normas IEEE 802, la subcapa de enlace lógico se recoge en la norma IEEE 802.2 y es común para todos tipos de redes (Ethernet o IEEE 802.3, IEEE 802.11 o Wi-Fi, IEEE 802.16 0 WIMAX, etc.); todas ellas especifican una subcapa de acceso al medio así como una capa física distinta.
+
+Otro tipo de protocolos de la capa de enlace son: protocolo punto a punto (Point-to-Point Protocol, PPP); protocolo de enlace de alto nivel (High-level Data Link Control, HDLC), entre otros.
+
+En la práctica la subcapa de acceso al medio suele formar parte de la propia tarjeta de comunicaciones, mientras que la subcapa de enlace lógico estaría en el programa adaptador de la tarjeta (driver).
+
+8.1.
+
+Relación con el Currículo
+
+Este tema es aplicado en el aula en los módulos profesionales siguientes, con las atribuciones docentes indicadas (PES/SAI):
+
+e FP Básica o TPBen Informática de Oficina = (PES/SAI) IMRTD Instalación y mantenimiento de redes para transmisión de datos o TPBen informática y Comunicaciones = (PES/SAI) IMRTD Instalación y mantenimiento de redes para transmisión de datos
+e GRADO MEDIO o Técnico en Sistemas Microinformáticos y Redes = (PES/SAI) SOR - Sistemas operativos en red = (PES) REDL - Redes locales
+e GRADO SUPERIOR o TSen Administración de Sistemas en Red = (PES) PAR - Planificación y administración de redes = (PES) SRI - Servicios de red e Internet
+e CURSOS DE ESPECIALIZACIÓN o CECiberseguridad TIC = (PES/SAI) Bastionado de Redes y Sistemas
+
+9. Bibliografía
+e Alberto León-García, Indra Widjaja; "Redes de Comunicación". 2001. Ed. McGraw Hill
+
+13 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Alfredo Abad Domingo; "Redes de Área Local". Ed. McGraw-Hill, 2005. William Stallings." Comunicaciones y Redes de Computadores". 62. Ed. Prentice-Hall. 2000. Andrew S. Tanenbaum; " Redes de computadores". Ed. Prentice-Hall. 2003. Kurose, James; Ross, Heith: "Redes de computadoras: un enfoque descendente" Ed. Pearson 2017
+14
+
+

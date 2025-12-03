@@ -1,0 +1,425 @@
+﻿Microprocesadores. Estructura. Tipos. Comunicación con el exterior.
+TEMA>5
+ABACUS NT
+Oposiciones 2021
+
+Indice
+
+1. introducción
+
+2. Microprocesadores
+
+2.1. Test sintéticos (Benchmarking)
+
+2.2. Estructura
+
+2.2.1. 2.2.2.
+
+Unidad de Control Unidad Aritmético-Lógica
+
+2.2.3. ¡Memoria Caché
+
+2.2.4. 2.2.5.
+
+Coprocesador matemático (FPU) Unidad de gestión de Memoria (MMU)
+
+2.2.6. 2.2.7. 2.2.8.
+
+Unidad de predicción de salto (Branch Predictor) Unidad de instrucciones extendidas Núcleos especializaydSoosC
+
+2.3. Modos de funcionamiento de la CPU
+
+2.3.1. Aritmética de segmento
+
+2.3.2. Modo Real
+
+2.3.3. Modo Protegido
+
+2.4, Tecnologías de Microprocesadores
+
+2.4.1. Tecnología superescalar
+
+2.4.2. 2.4.3. 24.4.
+
+Procesamiento paralelo Segmentación (Pipelining) HypertThreading
+
+2.4.5. Tecnología Multinúcleo
+
+2.4.6. Incremento automático de rendimiento
+
+2.5. Protección contra amenazas
+
+2.5.1. 2.5.2.
+
+Funcionamiento en modo protegido Separación de instrucciones y datos a nivel de caché.
+
+2.5.3. 2.54.
+
+Bit NX (AMD) o XD (Intel) Generador de números aleatorios
+
+2.5.5. Otras tecnologías
+
+3. Encapsulado del Microprocesador
+
+4. Comunicación con el exterior
+
+4.1. Arquitectura del Sistema de E/S
+
+4.1.1. Busde datos:
+
+4.1.2. Bus de direcciones:
+
+4.1.3. Busde control:
+
+4.1.4. Buses multiplexados:
+
+4.1.5. Periféricos.
+
+4.2. Arquitectura actual de buses
+
+4.2.1. Estructura de la placa base. El chipset
+
+4.2.2. Arquitectura de puente norte y puente sur.
+
+4.2.3. Arquitectura PCH
+
+4.2.4. Buses del sistema
+
+5. Conclusión
+
+5.1. Relación del tema con el sistema educativo actual
+
+6. Bibliografía
+
+O AbacusNT 2021
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+1. Introducción
+
+O AbacusNT 2021
+
+Un computador, computadora u ordenador, es una máquina electrónica capaz de aceptar unos datos de entrada, efectuar con ellos operaciones lógicas y aritméticas y proporcionar la información resultante a través de un medio de salida; todo ello de forma automática, es decir, sin necesidad de la intervención de un operador humano, y bajo el control de un programa previamente almacenado en el propio ordenador.
+Es importante considerar que este flujo de información se realiza de forma digital por lo general. El término dígito (etimológicamente deriva de dedo en latín) nos da una idea aproximada de que la representación no va a tomar cualquier valor del mundo real (señales analógicas) sino sólo un número discreto de estos al igual que el número de dedos de nuestras manos es limitado, al igual que el sistema decimal (base diez).
+En el presente tema vamos a estudiar cómo un microprocesador realiza esos procesos, con qué componentes precisos y bajo qué principios de funcionamiento.
+
+2. Microprocesadores
+Características y funciones de los microprocesadores actuales Teniendo en cuenta los componentes de una CPU (ALU y UC principalmente) diremos que un microprocesador, al ser en esencia una CPU con elementos adicionales, se encarga de:
+e Coordinar y controlar la ejecución de las instrucciones. e Decodificar esas instrucciones, extrayendo el código de operación y dando las órdenes
+oportunas al resto de circuitos (internos o externos al microprocesador) para que dicha operación se realice. e Generar los pulsos necesarios para que las instrucciones y órdenes se lleven a cabo síncronamente. e Efectuar operaciones aritméticas y lógicas. e Almacenar información temporal.
+Además, el microprocesador dispone de una serie de elementos funcionales que les proporciona una mayor potencia:
+e Unidad de coma flotante (FPU, Float Point Unit) para cálculos complejos. e Unidad de gestión de memoria (MMU, Memory Management Unit) e Diferentes niveles de caché (L1, L2, L3) e etc.
+A la hora de poder comparar el rendimiento de un procesador con otro, es necesario distinguir cuales son las características que lo diferencian, y estas serán las que indiquen su potencia.
+Las características principales que se pueden utilizar para describir un microprocesador son:
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+e Frecuencia de reloj: Frecuencia con la que se genera ciclos de reloj, los cuales son utilizados para sincronizar circuitería electrónica, se suele medir en GHz o MHz (Actualmente se determina una frecuencia base y una frecuencia máxima). Al hablar de velocidad de reloj hacemos distinción entre: * Velocidad Interna: Velocidad de trabajo del procesador con sus elementos internos. Es la que especifica el fabricante. e Velocidad externa o del bus (FSB, Front Side Bus) es la velocidad a la que el microprocesador se comunica con el resto de elementos de la placa.
+* Velocidad de ejecución de las instrucciones: Número de instrucciones que es capaz de ejecutar en la unidad de tiempo, se mide en MIPS o MFLOPS. Es posible que varias instrucciones estén ejecutando algunas de sus fases simultáneamente-si no comparten recursos hardware.
+e Número de núcleos: Número de unidades de procesamiento independientes (CPUs) integradas en un solo microprocesador.
+* Longitud de palabra: Cantidad máxima de información que se puede leer o escribir en un sólo acceso a o desde memoria.
+*e Juego de instrucciones: Conjunto de instrucciones que implementa, como por ejemplo x8664. Pueden implementar conjuntos extra como MMX o SSE que se especializan en ciertas características como la multimedia.
+* Ancho del bus de direcciones: El bus de direcciones nos permite acceder a memoria, a una posición concreta, por lo que, a mayor ancho del bus, mayor puede ser la memoria direccionada, y mayores los datos accedidos. Actualmente la mayoría de procesadores son de 32 0 64 bits.
+*e Cantidad de registros y Memoria Caché: Cuanta mayor sea la memoria rápida accesible de forma inmediata, mejor será su funcionalidad.
+e TDP (Thermal Design Power): Promedio de la energía que disipa el procesador (muy importante, sobre todo en dispositivos móviles y portátiles).
+*e Tecnología de integración: Indica la capacidad de miniaturización del chip. A mayor integración en un mismo procesador se pueden integrar más transistores y se reduce el consumo energético. Actualmente los procesos de integración rondan los 7 nanómetros; un cabello humano tiene unos 100.000 nanómetros de grosor.
+
+2.4.
+
+Test sintéticos (Benchmarking)
+
+Una prueba de rendimiento o comparativa (en inglés benchmark) es una técnica utilizada para medir el rendimiento de un sistema o uno de sus componentes. Más formalmente puede entenderse que una prueba de rendimiento es el resultado de la ejecución de un programa informático o un conjunto de programas en una máquina, con el objetivo de estimar el rendimiento de un elemento concreto, y poder comparar los resultados con máquinas similares. En el ámbito de las computadoras, una prueba de rendimiento podría ser realizada en cualquiera de sus componentes, ya sea la CPU, RAM, tarjeta gráfica, etc. También puede estar dirigida específicamente a una función dentro de un componente, como la unidad de coma flotante de la CPU, o incluso a otros programas.
+
+La tarea de ejecutar una prueba originalmente se reducía a estimar el tiempo de proceso que lleva la ejecución de un programa (medida por lo general en miles o millones de operaciones por
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+segundo). Con el correr del tiempo, la mejora en los compiladores y la gran variedad de arquitecturas y situaciones existentes convirtieron a esta técnica en toda una especialidad. La elección de las condiciones bajo la cual dos sistemas distintos pueden compararse entre sí es especialmente ardua, y la publicación de los resultados suele ser objeto de candentes debates cuando éstos se abren ala comunidad.
+
+2.2.
+
+Estructura
+
+Bloques funcionales de la CPU
+
+La unidad central de Proceso (CPU = Central Process Unit) unifica los elementos funcionales de Unidad de Control y Unidad Aritmético-Lógica.
+
+2.2.1. Unidad de Control
+
+Es el centro neurálgico del ordenador, donde se procesan los programas y su función consiste en realizar la búsqueda, carga, secuenciación y ejecución de las instrucciones.
+
+Estas instrucciones están escritas en Lenguaje Máquina y están formadas por un código de operación, que indica a la UC qué operación debe realizarse, y por hasta dos datos o direcciones de memoria que indican la localización de esos datos.
+
+Para realizar su trabajo, la UC utiliza los siguientes elementos: Registros, entre los que cabe destacar:
+
+* Contador de programa. Contiene en todo momento la dirección de memoria de la siguiente instrucción a ejecutar.
+* Registro de instrucción. Almacena la instrucción en curso, que llevará consigo el código de operación y en su caso, los operandos o las direcciones de memoria de los mismos.
+*e Registro de direcciones de memoria Se utilizan para almacenar direcciones de memoria que contienen los datos de una instrucción o el lugar donde almacenar el resultado de la misma.
+* Registro de estado. Contiene información sobre el resultado de la operación anterior de la unidad aritmético lógica y de posibles situaciones anómalas, como desbordamientos, interrupciones, etc.
+e Otros registros, como los registros genéricos que pueden ser utilizados por los propios programas y otros registros específicos utilizados por el procesador (puntero de pila, registro de base, etc.) y que dependen de su arquitectura concreta.
+
+Reloj. El reloj es un circuito oscilador que genera autónomamente una señal en forma de pulsos a intervalos constantes que marcan los instantes en que han de comenzar los distintos pasos de que consta cada instrucción.
+
+Decodificador. Se encarga de extraer el código de operación de la instrucción en curso, analizarlo y emitir las señales necesarias al resto de elementos para su ejecución a través del secuenciador.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Secuenciador. Genera una serie de órdenes muy elementales que permiten ejecutar la instrucción en curso, de forma síncrona con el reloj del sistema.
+Por último, cabe señalar que las Unidades de Control se pueden clasificar en dos categorías:
+e UCcableadas. La lógica está implementada en el hardware, lo que las convierte en UC de propósito específico y no es modificable.
+* UC microprogramadas. En ellas, la lógica se implementa como un programa almacenado como firmware, lo que permite su posterior reescritura.
+2.2.2. Unidad Aritmético-Lógica
+Es la unidad funcional encargada de realizar las operaciones aritméticas y lógicas bajo la supervisión de la unidad de control.
+Las operaciones que puede efectuar esta unidad solían ser muy elementales, puesto que normalmente estaban formadas por un circuito sumador-restador, y basaban todas las operaciones aritméticas en sumas, descomponiendo las operaciones complejas en pasos elementales.
+Actualmente la Unidad Aritmética ha cobrado gran importancia y el tipo de operaciones que realiza es muy complejo, siendo similar a una calculadora científica de alta velocidad y gran precisión.
+Las operaciones que es capaz de realizar la ALU se clasifican en tres grupos:
+* Aritméticas. Normalmente son la suma (ADD), la resta (SUB), la multiplicación (MUL), la división (DIV) y el cambio de signo.
+*e Lógicas. Normalmente son la negación (NOT), la suma lógica (OR), el producto lógico (AND) y la suma exclusiva (XOR).
+e Desplazamiento. Consiste en desplazar los bits de una palabra un determinado número de posiciones hacia la derecha o hacia la izquierda.
+El número de operadores que puede aceptar la unidad aritmético-lógica también es variable, clasificándose en operadores monádicos, diádicos y triádicos si es capaz de trabajar con uno, dos o tres datos de forma simultánea respectivamente.
+Unidades Funcionales de las CPU Actuales
+2.2.3. Memoria Caché
+Es fundamental en la arquitectura de cualquier sistema informático, ya que mejora el rendimiento almacenando los datos usados con mucha frecuencia ahorrando llamadas a la memoria RAM con sus consiguientes esperas:
+e Lacaché es mucho más rápida que la RAM: utiliza memoria Static RAM (SRAM) que no necesita refresco por estar formada íntegramente con biestables.
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+e El bus que comunica RAM y microprocesador (FSB -Front Side Bus) es siempre más lento que la velocidad interna del microprocesador.
+Se denominan con la letra L (de level) y un número desde el 1 en adelante a la memoria caché según si ésta se encuentra en el propio núcleo (L1), en el encapsulado, pero fuera de los núcleos (L2) o en una zona aún más periférica (L3, etc.) como por ejemplo la placa base.
+2.2.4. Coprocesador matemático (FPU)
+El microprocesador -desde el Intel 80486- incorpora una unidad para cálculos avanzados en coma flotante (FPU=Float Point Unit) relevando asía la ALU de dichos cálculos complejos.
+2.2.5. Unidad de gestión de Memoria (MMU)
+La MMU (Memory Management Unit) es la unidad encargada de traducir direcciones virtuales a direcciones físicas reales. Recordemos que los sistemas operativos trabajan actualmente con el modo protegido del procesador, que entre otras cosas ocultan direcciones reales de subrutinas y de memoria RAM.
+2.2.6. Unidad de predicción de salto (Branch Predictor)
+Un predictor de saltos es un circuito digital utilizado en los procesadores que utilizan segmentación de la unidad de proceso para reducir ciclos de parada en la segmentación.
+Los saltos condicionales introducen retardo en estos procesadores, ya que normalmente no se evalúa la condición del salto hasta pasadas varias etapas, lo que hace que se tenga que parar el cauce, o que se puedan introducir instrucciones en la segmentación que no deben de ser ejecutadas, teniendo que convertirse posteriormente en NOP, y decrementando así el rendimiento.
+La predicción es posible anotando el comportamiento del programa en saltos anteriores.
+Un predictor dinámico trabaja en tiempo de ejecución, intentando aprender el comportamiento del programa para predecir con la mínima tasa de fallos si un salto será o no tomado. Existen varios tipos dependiendo de la información que son capaces de recoger sobre el programa para hacer predicciones.
+2.2.7. Unidad de instrucciones extendidas
+Los procesadores -desde el Intel Pentium MMX- incorporan instrucciones complejas como las SSE2, para la gestión avanzada de multimedia y que hacen uso directo de esta unidad.
+Últimamente están empezando a incorporar también instrucciones RISC para protección y seguridad (por ejemplo, para generar tokens en las tecnologías VPro de Intel).
+2.2.8. Núcleos especializados y SoC
+Otra tendencia de todos los microprocesadores es a transformarse en lo que se conoce como SoC, y que se emplea ampliamente en la tecnología ARM: Systems on a Chip.
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+De esta forma incorporan GPU Completas especializadas en gráficos (por ejemplo, Intel UHD o Nvidia GeForce) así como CPU especializadas en IA (núcleos neuromórficos)
+
+No obstante, los microprocesadores basados en ARM van un paso más allá y pueden incorporar controladores bluetooth, wifi, sonido, etc.
+
+2.3.
+
+Modos de funcionamiento de la CPU
+
+2.3.1. Aritmética de segmento
+
+Los procesadores 8086 usaban 20 bits de dirección que les permitía acceder hasta 1 MB.de memoria. Sus registros internos eran de sólo 16 bits, por lo que se desarrolló un mecanismo.usando registros de segmento para poder acceder al megabyte de memoria completo. En lugar de suministrar los 4 bits faltantes para direccionar los 20 bits, este procesador desplazaba el contenido del registro de segmento 4 bits hacia la izquierda y lo suman a una dirección de memoria de 16 bits proveniente de registros índice y opcionalmente una constante, siendo el resultado la dirección efectiva.
+
+Este modo de funcionamiento tan artificioso se intenta superar en los siguientes procesadores introduciendo el modo de funcionamiento protegido, que aísla al programador del direccionamiento real de la memoria entre otras cosas.
+
+2.3.2. Modo Real
+
+El modo real (también llamado modo de dirección real en los manuales de Intel) es un modo de operación del 8086 y posteriores CPUs compatibles de la arquitectura x86. El modo real está caracterizado por 20 bits de espacio de direcciones segmentado, acceso directo del software a las rutinas del BIOS y el hardware periférico, y no tiene conceptos de protección de memoria o multitarea a nivel de hardware. Todos los CPUs x86 de las series del 80286 y posteriores empiezan en modo real al encenderse el computador; los CPUs 80186 y anteriores tenían sólo un modo operacional, que era equivalente al modo real en chips posteriores.
+
+2.3.3. Modo Protegido
+
+El modo protegido.es un modo operacional de los CPUs compatibles x86 de la serie 80286 y posteriores.
+
+El modo protegido tiene un número de nuevas características diseñadas para mejorar la multitarea y la estabilidad del sistema, tales como la protección de memoria -incluyendo la eliminación de la aritmética de segmentos-, y soporte de hardware para memoria virtual como también la conmutación de tarea.
+
+En el 80386 y procesadores de 32 bits posteriores se agregó un sistema de paginación que es parte del modo protegido.
+
+La mayoría de los sistemas operativos x86 modernos se ejecutan en modo protegido.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+2.4.
+
+Tecnologías de Microprocesadores
+
+O AbacusNT 2021
+
+La tecnología de proceso, se refiere a los materiales y técnicas utilizadas en la fabricación del circuito integrado, el encapsulado se refiere a cómo se integra un procesador con lo que lo rodea en un sistema funcional, que de alguna manera determina la velocidad total del sistema.
+
+Aunque la tecnología de proceso y de encapsulado son vitales en la elaboración de procesadores más rápidos, es la arquitectura del procesador lo que hace la diferencia entre el rendimiento de una CPU (Control Process Unit) y otra.
+
+2.4.1. Tecnología superescalar
+
+Superescalar es el término utilizado para designar un tipo de microarquitectura de procesador capaz de ejecutar más de una instrucción por ciclo de reloj. El término se emplea por oposición a la microarquitectura escalar que sólo es capaz de ejecutar una instrucción por ciclo de reloj. En la clasificación de Flynn, un procesador (mono núcleo) escalar es un procesador de tipo SISD, en cambio un procesador (multinúcleo) superescalar es un procesador de tipo MIMD
+
+La tecnología Superscaling consiste en ubicar múltiples unidades de procesamiento en paralelo con el fin de procesar múltiples instrucciones por ciclo.
+
+2.4.2. Procesamiento paralelo
+
+Consiste en la tecnología de ejecución simultánea de instrucciones desde el mismo programa, pero en diferentes procesadores. Implica la división del programa en múltiples procesos manejados en paralelo a fin de reducir el tiempo de ejecución.
+No obstante, este tipo de tecnología necesita sincronización y comunicación entre los diversos procesos, de manera similar a lo que puede llegar a ocurrir cuando se dividen las tareas en una empresa: se distribuye el trabajo en procesos discontinuos más pequeños que son manejados por diversos departamentos. El funcionamiento de una empresa puede verse afectado en gran medida si la comunicación entre los distintos servicios internos no funciona de manera correcta.
+2.4.3. Segmentación (Pipelining)
+
+Se denomina canalización (pipelining) o segmentación a la tecnología destinada a mejorar la velocidad de ejecución de instrucciones mediante la colocación de las diversas etapas en paralelo: de esta forma se transforma un flujo de datos en un proceso comprendido por varias fases, ejecutando en paralelo las fases que no dependen unas de otras y secuencializando las que sí.
+2.4.4. HyperThreading
+
+La tecnología HyperThreading consiste en mostrar dos procesadores lógicos por cada procesador físico. El sistema reconoce así dos procesadores y se comporta como un sistema multitarea, enviando de esta manera, dos subprocesos simultáneos denominados SMT (Simultaneous Multi
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+Threading, Multiprocesamiento Simultáneo). Este "engaño", por decirlo de alguna manera, permite emplear mejor los recursos del procesador, garantizando el envío masivo de información al éste. De todas formas, las aplicaciones que pretendan aprovechar la capacidad de la tecnología HyperThreading deben haber sido programadas para utilizar múltiples hilos de lo contrario no se conseguirá el paralelismo en la ejecución que se pretende.
+2.4.5. Tecnología Multinúcleo
+Un procesador multinúcleo es aquel que combina dos o más procesadores independientes en un solo paquete, a menudo un solo circuito integrado. Un dispositivo de doble núcleo contiene solamente dos microprocesadores independientes. En general, los microprocesadores multinúcleo permiten que un dispositivo computacional exhiba una cierta forma del paralelismo a nivel de thread (thread-level parallelism) (TLP) sin incluir múltiples microprocesadores en paquetes físicos separados. Esta forma de TLP se conoce a menudo como multiprocesamiento a nivel de chip (chiplevel multiprocessing) o CMP. Multiprocesamiento es un procesamiento simultáneo con dos o más procesadores en un computador, o dos o más computadores que están procesando juntos. Cuando se usa dos o más computadores, se unen con un canal de alta velocidad y comparten la carga de trabajo general entre ellos.
+2.4.6. Incremento automático de rendimiento
+La Tecnología Intel Speedstep mejorada y speedShift permite que el sistema ajuste dinámicamente el voltaje y la frecuencia de núcleo del procesador, lo cual reduce el consumo de energía para disminuir la producción de calor y reducir el ruido, ya que los ventiladores no tienen que girar tan rápido. El nombre comercial de esta tecnología es Turbo Boost, y al usuario sele vende justo al revés: como un procesador que incorpora un overcloking seguro que puede lanzar puntualmente. La configuración del voltaje y la velocidad viene determinada por el TDP. La potencia de diseño térmico (TDP) representa la energía promedio, en watts, que el procesador disipa cuando opera en una frecuencia básica con todos los núcleos activos. Desde la BIOS es posible limitar esta característica limitando el voltaje y prolongando así la vida útil del procesador. Los microprocesadores cuentan además con una unidad de monitoreo térmico que mediante un sensor (DTS) determinan cual es el estado óptimo de funcionamiento o incluso si deben entrar en estado de suspensión (Cuentan con varios niveles)
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+2.5.
+
+Protección contra amenazas
+
+O AbacusNT 2021
+
+2.5.1. Funcionamiento en modo protegido
+
+Es un modo de funcionamiento que tienen todos los microprocesadores y que es activado por el sistema operativo al cargarse: hace que las direcciones de memoria reales estén ocultas al programador, mostrando una memoria teórica en su lugar y librándolo de los pormenores del direccionamiento de la misma. Esto impide también localizar y modificar rutinas de interrupción del sistema y alterar o suplantar el funcionamiento del mismo.
+
+2.5.2. Separación de instrucciones y datos a nivel de caché.
+
+A nivel interno, los procesadores separan claramente la caché de programa de la caché de datos, como si de una arquitectura Harvard se tratase.
+2.5.3. Bit NX (AMD) o XD (Intel)
+
+NX significa No eXecute (no ejecutar). Esta tecnología inicialmente desarrollada por AMD, se encarga de separar el área de memoria usada para albergar instrucciones del procesador de las usadas para almacenar datos. Para esto las zonas de memoria que albergan datos están marcadas por el llamado bit NX, que impide que las instrucciones del procesador no se almacenen en los segmentos de memoria reservados para datos.
+
+Hay una implementación bastante similar con bit NX de AMD, por lo que se puede considerar que se trata de la misma tecnología.
+
+2.5.4. Generador de números aleatorios
+
+Se utilizan para tecnologías de protección de identidad, generador de tokens, y aislamiento del hardware.
+
+2.5.5. Otras tecnologías
+
+e Virtualización: VT-X, Vtd, etc., son tecnologías que hacen que optimizan el funcionamiento del procesador con máquinas virtuales.
+e Instrucciones RISC extendidas para Multimedia e Inteligencia Artificial: MMX, AVX, SSE2. *e Protección y seguridad
+
+3. Encapsulado del Microprocesador
+El microprocesador posee un arreglo de elementos metálicos que permiten la conexión eléctrica entre el circuito integrado que conforma el microprocesador y los circuitos de la placa base. Dependiendo de la complejidad y de la potencia, un procesador puede tener desde 8 hasta más de 2000 elementos metálicos en la superficie de su empaque. El montaje del procesador se realiza con
+
+10 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+la ayuda de un zócalo de CPU soldado sobre la placa base. Actualmente, distinguimos tres tipos de conexión:
+e PGA: Pin Grid Array: La conexión se realiza mediante pequeños alambres metálicos repartidos a lo largo de la base del procesador introduciéndose en la placa base mediante unos pequeños agujeros, al introducir el procesador, una palanca anclará los pines para que haga buen contacto y no se suelten. Deben instalarse en un socket ZIP.
+e BGA: Ball Grid Array: La conexión se realiza mediante bolas soldadas al procesador que hacen contacto con el zócalo. Se insertan en zócalos PGA.
+Otros encapsulados utilizados anteriormente fueron:
+e DIP (Dual In-line Package) Dos hileras de contactos e PLCC (Plastic Leaded Chip Carrier) Contactos alrededor del rectángulo e SEC (Single Edge Connect) Similar a un slot de memoria, para Pentium ll
+Entre las conexiones eléctricas están las de alimentación eléctrica de los circuitos dentro del empaque, las señales de reloj, señales relacionadas con datos, direcciones y control; estas funciones están distribuidas en un esquema asociado al zócalo, de manera que varias referencias de procesador y placas base son compatibles entre ellos, permitiendo distintas configuraciones.
+El zócalo del procesador a su vez puede ser:
+e Slot A En desuso, para Pentium II SEC e ZiIF (Zero Insertion Force): Utilizados en PGA, disponen de una pequeña palanca que
+debemos bajar para aprisionar las patillas del procesador una vez insertadas. e LGA, Land Grid Array, utilizado para microprocesadores BGA.
+Como ejemplo, AMD monta actualmente el socket AM4 que es un ZIF para microprocesadores Ryzen con PGA con 1331 contactos e Intel hace lo propio con el socket
+
+4. Comunicación con el exterior
+
+4.1.
+
+Arquitectura del Sistema de E/S
+
+El conjunto de componentes de un ordenador se comunica entre sí mediante ciertos caminos, que constituyen la estructura de interconexión, o buses de E/S
+
+En la arquitectura Von Neumann se distinguen los buses de datos, dirección y control:
+
+4.1.1. Bus de datos:
+
+El bus de datos permite el intercambio de datos entre la CPU y el resto de unidades.
+
+11 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+4.1.2. Bus de direcciones:
+
+O AbacusNT 2021
+
+La memoria RAM es direccionable, de forma que cada celda de memoria tiene su propia dirección. Las direcciones son un número que selecciona una celda de memoria dentro de la memoria principal o en el espacio de direcciones de la unidad de entrada/salida.
+El bus de direcciones es un canal del microprocesador totalmente independiente del bus de datos donde se establece la dirección de memoria del dato en tránsito.
+El bus de dirección consiste en el conjunto de líneas eléctricas necesarias para establecer una dirección. La capacidad de la memoria que se puede direccionar depende de la cantidad de bits que conforman el bus de direcciones, siendo 2? el tamaño máximo en bits del banco.de memoria que se podrá direccionar con n líneas. Por ejemplo, para direccionar una memoria de 256 bits, son necesarias al menos 8 líneas, pues 2: = 256. Adicionalmente pueden ser necesarias líneas de control para señalar cuándo la dirección está disponible en el bus. Esto depende del diseño del propio bus.
+4.1.3. Bus de control:
+
+El bus de control gobierna el uso y acceso a las líneas de datos y de direcciones. Como estas líneas están compartidas por todos los componentes, tiene que proveerse de determinados mecanismos que controlen su utilización. Las señales de control transmiten tanto órdenes como información de sincronización, evitando que haya colisión de información en el sistema.
+4.1.4. Buses multiplexados:
+
+Algunos diseños utilizan líneas eléctricas multiplexadas para el bus de direcciones y el bus de datos. Esto significa que un mismo conjunto de líneas eléctricas se comportan unas veces como bus de direcciones y otras veces como bus de datos, pero nunca al mismo tiempo. Una línea de control permite discernir cuál de las dos funciones está activa.
+4.1.5. Periféricos.
+
+Los periféricos se interconectan a la unidad de E/S mediante el uso de una interfaz con especificaciones de acceso estandarizadas tanto a nivel de forma, como de voltaje y de protocolos de comunicación.
+Cada periférico dispone de un circuito controlador (o controladora) que gestiona toda la lógica del mismo.
+Las peculiaridades de cada dispositivo son gestionadas de forma transparente por el sistema operativo mediante un software controlador (driver) que es normalmente provisto por el propio fabricante.
+Los periféricos pueden ser clasificados en dispositivos de Entrada, de Salida, o de Entrada y Salida; estos últimos son de tipo almacenamiento o comunicación.
+
+12 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+4.2.
+
+Arquitectura actual de buses
+
+O AbacusNT 2021
+
+4.2.1. Estructura de la placa base. El chipset
+
+El chipset está formado por circuitos integrados en la placa base, cuya principal función es la de servir de apoyo al microprocesador en el control de los componentes de la placa base.
+
+Los circuitos integrados que componen el chipset son los componentes más importantes de la placa base: estos determinan cuáles van a ser realmente sus capacidades y afecta de manera determinante al precio de la misma.
+
+Normalmente es fácil distinguir estos chips porque suelen necesitar disipador (aunque no ventilador).
+
+La arquitectura del chipset ha evolucionado y actualmente podemos encontrar placas base con uno o con dos chips que controlan el sistema de E/S, dando lugar a arquitecturas diferenciadas:
+
+4.2.2. Arquitectura de puente norte y puente sur.
+
+En esta arquitectura existe un bus frontal (FSB Front Side Bus) que conecta la memoria y el microprocesador a través de un chip (el puente norte), debiendo ser por tanto la velocidad de dicho bus y por ende de la memoria, un múltiplo (0 submúltiplo) de la velocidad del procesador.
+
+Este chip se encuentra en la parte superior de la placa, siempre próximo al socket y a los zócalos de memoria.
+Trabaja a gran rendimiento, alcanza altas velocidades y, en consecuencia, altas temperaturas, por lo que suele estar cubierto por un disipador. El puente norte es el encargado de comunicar la CPU con la memoria, las ranuras de expansión encargadas de la tarjeta gráfica (AGP y PCIe x16) y con el puente sur. Esta comunicación se realiza a través del bus FSB o Hypertransport de gran velocidad.
+
+Se encuentra en la parte inferior de la placa, próximo a los slots de expansión y a las conexiones de E/S.
+Es el encargado de coordinar los diferentes dispositivos de entrada/salida (USB, PS/2, RS232, etc.) y unidades de almacenamiento (SATA, IDE) a través del controlador SUPER-IO; además gestiona la BIOS.
+4.2.3. Arquitectura PCH
+Los avances en los microprocesadores (más rápidos y de más núcleos) hacen que la conexión del FSB sea insuficiente. Como solución a este problema Intel ha sustituido el MCH (Memory Control Hub) del northbridge por el PCH (Plattform Control Hub)
+13
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+En esta arquitectura, el puente norte desaparece o es integrado en el microprocesador, que asumirá sus funciones (control de la memoria RAM y de la tarjeta gráfica -16 carriles PCI-e). El puente sur es sustituido por el PCH, que asumirá todas sus funciones, además de aquellas del puente norte que no se hayan adjudicado al microprocesador. Su canal de comunicación es el bus DMI (Direct Media Interface) con capacidad máxima de hasta 10 GBps. en la versión 1.
+4.2.4. Buses del sistema
+A modo de resumen, podemos enumerar los principales buses en las arquitecturas actuales: Bus Interno: Interconecta las unidades funcionales del microprocesador. FSB - Front Side Bus (Bus Frontal) Conecta Microprocesador con Memoria; en esquemas de puente Norte y Puente Sur está controlado por el Northbridge (Puente norte) BSB - Back Side Bus (Bus Trasero) Conecta Microprocesador con la memoria caché. Bus Local: Interno al microprocesador, interconecta el FSB y el BSB con los núcleos de CPU. Bus DMI conecta puente norte y puente sur o Microprocesador y PCH, según estructura. Bus USB: Controlados por el PCH o el Southbridge (Puente sur) Hipertransport/Lightning Data Transport: En la arquitectura AMD, este bus es el equivalente al FSB, pero también conecta el chipset como el DMI.
+5. Conclusión
+La arquitectura de los ordenadores actuales está basada en principios de los años cincuenta del pasado siglo XX; no por eso es algo inamovible. Actualmente la arquitectura CISC dominante en el sector durante muchos años bajo marcas como Intel, AMD, IBM, Cyrix y otros, ha tendido a una convergencia con un modelo híbrido con RISC, siempre bajo la arquitectura Von Neuman. Sin embargo, cobra terreno la arquitectura RISC basada en Harvard, liderada por el fabricante de núcleos ARM, y no sólo en el ámbito de los smartphones y dispositivos Android y 1OS; Apple ya ha anunciado (año 2020) que comenzará a fabricar ordenadores portátiles con procesadores de su propia marca basados en ARM en lugar de utilizar chips Intel. A pesar de todo, vemos que los principios de la arquitectura del ordenador no varían mucho de las originales, siendo estas y el modo de funcionamiento algo que no ha cambiado apenas y quizás tengamos que esperar al desarrollo de ordenadores cuánticos a gran escala para ver ese cambio.
+14
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2021
+
+5.1.
+
+Relación del tema con el sistema educativo actual
+
+Este tema es aplicado en el aula en los módulos profesionales siguientes, con las atribuciones docentes indicadas (PES/SAI):
+
+Formación profesional básica
+
+e Montaje y Mantenimiento de sistemas y componentes informáticos (TPB en Informática de Oficina/ TPB en informática y Comunicaciones) (PES/SAI)
+
+Grado Medio
+
+e Montaje y Mantenimiento de Equipos (SMR) (PES/SAI)
+
+Grado Superior
+e Sistemas informáticos (DAM / DAW) (PES/SAI) e Fundamentos de hardware (ASIR) (PES/SAI) e Lenguajes de Marcas y Sistemas de Gestión de la Información (DAW - DAM --ASIR) (PES)
+
+6. Bibliografía
+e De Anasagasti, Miguel. "Fundamentos de la Computadora" 9%ed 2004 Edit. Paraninfo e Patterson D.A. y Hennessy JL. "Estructura y diseño de computadoras: la interfaz
+hardware/software" 42 Ed. (2005) Edit. McGraw-Hill e Prieto A, Lloris A, Torres JC. "Introducción a la Informática" 42ed. (2006) edit. McGraw-Hill e Stallings W. "Organización y Arquitectura de Computadoras" (2006) 52 Ed. Edit. Prentice -Hall e Ramos A, Ramos My Viñas S "Montaje y Mantenimiento de Equipos" (2012). Edit. McGraw-
+Hill e Jiménez Cumbreras, Isabel M.2 "Sistemas Informáticos" 22Ed (2018) Edit. Garceta e Moreno Pérez, JC. "Fundamentos del Hardware" (2019) Edit. Síntesis e Gallego Cano JC y Otros. "Montaje y Mantenimiento de Equipos y Componentes
+Informáticos" 2018 Edt.Editex.
+
+15
+
+

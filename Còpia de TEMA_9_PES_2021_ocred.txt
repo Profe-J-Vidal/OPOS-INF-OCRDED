@@ -1,0 +1,541 @@
+﻿Lógica de circuitos. Circuitos combinacionales y secuenciales.
+Tema 9
+ABACUS NT
+
+Índice
+1. introducción 2. ¡ógicade circuitos
+2.1. Señales. 2.2. Sistemas 2.3. Lógica binaria
+3. Álgebra de Boole
+3.14. Tecremas del álgebra de Boole 3.2. Funciones lógicas 4. Circuitos combinaciones 5. Diseño de circuitos combinacionales 5.1. Simplificación de funciones
+5.1.1. Método algebraico 5.1.2. Método gráfico de Karnaugh 6. Circuitos secuenciales 6.1. Biestables 6.2. -- Principales módulos estándar 6.3. Diseño de circuitos secuenciales 6.3.1. Técnicas de diseño actuales 7. Conciusión. 7.1. Sistema educativo 8. Bibliografía
+
+O AbacusNT 2020
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+1. Introducción
+El estudio de los circuitos electrónicos se puede clasificar en dos amplias categorías: circuitos analógicos (utiliza magnitudes con valores continuos) y circuitos digitales (utiliza magnitudes con valores discretos). En este tema nos vamos a centrar en los sistemas digitales, los cuales se basan en la electrónica digital que utiliza circuitos en los que sólo existen dos estados posibles (0 y 1). En la actualidad estamos rodeados de infinidad de dispositivos que integran circuitos digitales, como lavadoras, televisores, ordenadores, etc. Estos circuitos digitales podemos dividirlos en dos grandes grupos: los circuitos combinacionales y los circuitos secuenciales, los cuales serán estudiados en detalle a lo largo de este tema
+2. Lógica de circuitos
+2.1.Señales. Una señal es una variación de una magnitud física que se utiliza para transmitir información. Las
+señales suelen clasificarse en dos grupos, las señales analógicas, las cuales toman valores continuos, y las señales digitales, que toman valores discretos. Las ventajas del uso de las señales digitales es que simplifican el diseño de los circuitos electrónicos, facilitan la detección de errores, y son más robustas frente al ruido, es por ello que los ordenadores fundamentalmente utilizan circuitos digitales.
+2.2.5istemas
+Un sistema es un conjunto ordenado que contribuye a un fin, el cual, ante una entrada, da como respuesta una salida. En función de las dependencias de la salida, los sistemas podemos clasificarlos en:
+e Sistema sin memoria: La salida depende únicamente de los valores de la entrada H(x(t)) =y(t) e Sistema con memoria: La salida también depende del estado en el que se encuentra el
+sistema, H(s(t), x(t)) =y(t). Adicionalmente, dependiendo de cuándo puede cambiar sus señales, los sistemas se clasifican en:
+e Asíncronos e Síncrono
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+2.3.Lógica binaria
+
+O AbacusNT 2020
+
+La lógica binaria establece relaciones funcionales entre variables binarias. Cada función puede representarse por una tabla de verdad. Las principales son:
+
+Variables booleanas
+
+DA
+
+y
+
+o)
+
+o)
+
+o]
+
+1
+
+1
+
+0
+
+1
+
+1
+
+Funciones combinacionales
+
+X ANDy | xORy
+
+o)
+
+o)
+
+o]
+
+1
+
+0
+
+1
+
+1
+
+1
+
+x XOR y
+o)
+1
+1 o
+
+NOTXx
+1
+1
+Of, 0
+
+3. Álgebra de Boole
+Definición El álgebra de Boole es un conjunto cualquiera A en'el que se han definido dos operaciones binarias denominadas suma lógica (+), también conocida como OR, y producto lógico (*), también conocido como AND, y una operación unitaria denominada complemento, también conocida como NOT. Se dice que A es un álgebra de Boole si cumple las siguientes propiedades:
+Propiedad de cierre.
+El conjunto A es cerrado palars daos operaciones, es decir, V a, be A: a+beA a*beA xl
+Ley asociativa; :
+aebec = ae(bec) ,Va,b, eA
+Ley conmutativa.
+aeb=bea ,VabeA
+Ley distributiva.
+Va,b,ce A, se verifica:
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+a*(b+c) = a*eb +aec
+
+a+(bec) = (a+b) * (a+c)
+
+Complementario
+
+VaeA, 1a' tal que:
+
+ata'=1
+
+a*a'=0
+
+3.1.
+
+Teoremas del álgebra de Boole
+
+Idempotencia
+
+VaeaA, se verifica:
+
+adta =a
+
+a"d =d
+
+Elemento identidad
+
+a+0=a ael=a
+Absorción
+
+,VaeA
+
+a+a*b=a
+
+a*(a+b) =a
+
+,Va,beA
+
+Teoremas De Morgan
+
+O AbacusNT 2020
+
+(a+b)=aeb VabeA
+3.2.Funciones lógicas
+Las funciones lógicas son expresiones que contienen sumas y restas de variables binarias (sólo 2 valores lógicos) que pueden estar complementadas o no. El resultado de una función, que será un valor lógico, depende de sus variables.
+Las funciones lógicas pueden representarse de distintas formas:
+Forma algebraica
+Función de ejemplo: F(a,b,c)= a+aec+a*b (Utilizaremos esta misma función en las próximas representaciones)
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+Tabla de Verdad
+
+O AbacusNT 2020
+
+Se representan todos los valores que puede tomar una función:
+
+able lolo lol O. 1,0 0:14:14 1/10/0 1:1:0:14 111/0 11::1:141
+
+Fía,b,c) [o] [o] 1 [o] [o] 1 [o] 1
+
+Forma canónica
+Se define como término canónico de una función lógica, a todo producto o suma (minterm y maxterm respectivamente), en el que aparecen todas las variables de la función en su forma directa o complementada. Notamos como a' al complementario de a. Minterm:
+Se toman las salidas de la tabla de verdad que son 1 y se expresa como suma de términos producto (para la tabla de verdad anterior tenemos):
+F(a,b,c)= b+aec+aebec =a'ebec' + aeb'eC + aebec
+Maxterm:
+Se toman las salidas de la tabla de verdad que son O y se expresa como producto de suma de términos (para la tabla de verdad anterior tenemos):
+F(a,b,c)= Oece(b+c)eae(a+b)=( a'+ b'+c' ) (a'+b'+c ) (a'+b+c) (a+b'+c' ) (a+b+c')
+
+Mapa de Karnaugh
+Es una representación gráfica, utilizada en el diseño de circuitos para simplificar funciones booleanas. Se desarrolla en el siguiente punto.
+Circuitos lógicos
+Es una representación gráfica, donde las operaciones se representan utilizando puertas lógicas.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+Las puertas lógicas son el bloque fundamental de construcción de todos los circuitos lógicos digitales, de forma que las funciones lógicas se implementan interconectando puertas. Para representar las puertas lógicas se utilizan las siguientes notaciones:
+
+Símbolos distintivos: corresponden a los utilizados comúnmente por la industria digital.
+
+Símbolos rectangulares: en 1984 se desarrolló una nueva norma para la representación de símbolos lógicos llamada IEEE/ANSI 91-1984.
+
+A continuación, se representan las principales puertas lógicas empleando la notación de símbolos distintivos (a) y la de símbolos rectangulares (b). Además, se muestra la tabla de verdad asociada a cada puerta lógica (c):
+
+Puerta NOT: Negación lógica de la entrada (1 > 0;0> 1)
+A Dr A LL
+
+cu *
+
+a)
+
+b)
+
+c)
+
+Puerta AND: Salida a 1 si ambas entradas están a nivel 1
+
+U N |
+
+a)
+
+Puerta OR: Salida a 1 si alguna entrada a 1
+
+A) > A
+
+B
+
+B
+
+a)
+Puerta NAND: Operación NOT AND
+
+b)
+--e
+b)
+
+e)
+EECUTY
+0 00
+e
+EUCIE
+A/1N/1
+c)
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+|
+T
+
+8B--. a)
+
+O AbacusNT 2020
+
+E =--(
+
+as
+o li elili 1 ol 1 1
+
+b)
+
+c)
+
+4. Circuitos combinaciones
+Especificaciones
+Los circuitos combinacionales dan solución a problemas que pueden expresarse como funciones de conjuntos finitos, las cuales suelen representarse con tablas o expresiones. Un ejemple podría ser el siguiente, en el que tenemos un sensor, y en función del valor de salida del sensor queremos que la luz de un semáforo se comporte de la siguiente forma:
+
+Salidas del sensor (entrada del circuito) La
+
+Luz del semáforo (Salida del
+
+Y:
+
+circuito)
+
+Cerca
+
+1 Rojo
+
+0
+
+Lejos
+
+o) Verde
+
+4
+
+Alguno de los principales módulos estándares de circuitos combinaciones son:
+*e Decodificador binario: Este módulo tiene n entradas, y 2" salidas. En función de la representación binaria del conjunto de entradas, cuando ésta represente el número i, todas las salidas estarán desactivadas, a excepción de la salida x;. Su inverso es el codificador.
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+- - -- Decodifdei2 cadaldínroasr- -- -- 4
+
+O AbacusNT 2020
+
+Tadb e vl erda ad
+Ar Ao|D; D: Di Do
+
+0
+
+LU V O |!
+
+I Li LU 1»
+
+1 a
+
+I LU D
+
+LU
+
+0 »
+
+Minitér minos
+Do-Ai-Ao
+Di - Ai-Ao
+D:Ar-Av D:Ar-Ao
+
+Multiplexor: Se trata de un módulo con n señales de selección, 2" entradas, y una salida. La salida será igual a la entrada seleccionada por la representación en binario de las señales de selección. Su inverso es el demultiplexor.
+
+Si
+
+So
+
+o L - --- -- l
+
+I
+
+2-to-4 line
+
+.
+
+decoder
+
+1
+
+! ba
+
+L
+
+lo
+
+TT" NS
+
+|
+
+] T
+
+E 2. 1 t
+'
+
+_--
+
+!
+
+L£
+
+I LS
+
+L
+l --
+
+I l
+
+1
+1 L -- Single Bit |-to-4 Demultiplexer -- 4
+
+Truth Table
+
+SiSo lo [Es F:Fi Fo
+
+LU)
+
+ono
+
+0 DP Ol
+
+S: So
+LU]
+
+lF: Fi Fi Fo
+D 0Dnoo0 LU av1o
+
+Si So
+LD
+
+lF F:F: Fo
+LU vDOOD rd
+
+Si So
+
+1 A
+000 Doo
+
+> .--
+
+Comparador: Tiene 2 entradas de n bits, y 3 salidas cuyas funciones de salida son: o Mayor Six>y o lguSiaxl=y
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+o Menor Si x<y
+
+O AbacusNT 2020
+
+5. Diseño de circuitos combinacionales
+
+Los pasos para diseñar un circuito combinacional, obteniendo su función canónica son: 1. Codificar las especificaciones de alto nivel en especificaciones binarias. 2. Representar las especificaciones en mapas de Karnaugh (matriz donde se representa en función de los valores de las entradas, en código gray, el valor de la salida). 3. Obtener los minterms, formando para ello rectángulos de tamaño 2" de celdas, del mayor tamaño posible, que agrupen a todos los 1 en el mapa de Karnaugh. También se podría hacer agrupando los maxterms, en ese caso sería agrupando ceros. 4. La función lógica de salida es la suma de los preductos conformado por los minterms (valores de las variables que no variaban en los rectángulos conformados en el paso anterior), obteniéndose la representación canónica 5. Finalmente diseñamos el circuito en función de la función lógica obtenida, que será una red de tres niveles: NOT, AND y OR. Para maxterms sería: NOT, OR, AND.
+
+5.1.
+
+Simplificación de funciones
+
+En electrónica digital, resulta muy interesante optimizar un circuito, es decir, simplificarlo. Se trata de obtener la representación de la función con el menor número de elementos, lo que nos llevará a la hora de la implementación física de dicha función, a obtener un circuito más sencillo y barato.
+
+Existen varios métodos para simplificar funciones lógicas.
+
+5.1.1. Método algebraico
+
+Utiliza las propiedades y teoremas del álgebra de Boole. Por ejemplo:
+F=(a+b)e(a+c)=a+(bec)
+
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+lo que se consigue de manera directa a partir de la propiedad distributiva.
+En este método, el grado de optimización de la expresión final depende de la habilidad del diseñador para aplicar la propiedad más adecuada en cada paso de la simplificación. Al crecer la complejidad de la expresión para simplificar esta tarea se hace cada vez más difícil. Por ello, se utilizan otros métodos que facilitan y automatizan el proceso de simplificación de las funciones lógicas. - los Mapas de Karnaugh, y el método tabular de Quine-McCluskey.
+5.1.2. Método gráfico de Karnaugh
+Se basa en la representación gráfica de la función en un cuadro denominado mapa de Karnaugh todo válido para simplificar de forma sencilla funciones de hasta 5 ó 6 variables.
+Una tabla de verdad tiene tantas filas corro términos, sean estos minterms o maxterms, mientras un mapa que el mapa K correspondiente tiene una celda por cada término.
+
+Tabla para 2 Variables de Entrada
+a
+EN O 0
+1
+
+Tabla para 3 Variables de Entrada
+a
+ceN0b 1 1g1 o 10 0
+1
+
+Tabla para 4 Variables de Entrada
+ENbo0 aL 11 10 00 01 11 10
+
+Tabla para 5 Variables de Entrada
+a
+e e oo por 011 010 110 111 101 100 00 01
+11
+10
+
+Los encabezamientos de las filas y las columnas representan para las variables todas las combinaciones de estados de las mismas que se pueden dar.
+El orden de las combinaciones de valores debe ser tal que dos adyacentes sólo se pueden diferenciar en un valor.
+Con estas configuraciones existe una adyacencia gráfica igual a la adyacencia algebraica. Definimos los términos adyacentes desde el punto de vista lógico como dos términos del mismo tipo mini o maxi) que difieren sólo en una variable.
+Por ejemplo, asebec'ed'yaebec edson minterms de cuatro variables adyacentes lógicamente ya que sólo difieren en la variable d. Ambos términos pueden combinarse eliminando una variable (aebeced'yasebecod=yaebece(d+d').
+En el mapa de Karnaugh indicamos los términos que se pueden combinar rodeándolos con un trazo. Estos términos al combinarse nos darán una expresión con menos variables.
+
+10 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+Además, se interpretará que la fila adyacente a la primera por arriba es ¡la última por abajo y la adyacente a la última columna por la derecha es la primera por la izquierda. Veamos un ejemplo utilizando minterms: F=(a+b)e(a+0) en primer lugar, obtenemos la notación especial abreviada correspondiente a la primera forma canónica F(a, b, c) = 011(>+ 100(> + 101(2+ 110(2 + 111(2 = M3 + M4+ M5 + M6 + M7 = IM (3, 4, 5, 6,7) a continuación, colocamos un 1 en cada una de las celdas del mapa de Karnaugh correspondientes a las combinaciones obtenidas. Seguidamente, se agrupan unos adyacentes en conjuntos de potencias de 2 (a partir de 21), es decir, 2, 4, 8, etc., pudiendo haber intersecciones entre los grupos. Cuanto mayor sea el agrupamiento, mayor será la simplificación. A cada grupo de unos le corresponde un mintérmino, donde se eliminan aquellas variables que aparezcan con valor O y 1 dentro del propio grupo y se mantienen, efectuándose entre ellas el producto lógico, aquellas que sólo tengan un valor.
+ab
+0 01 10 11
+Finalmente, se suman los términos obtenidos lográndose función simplificada. Como se ha indicado, a esta técnica de resolución se la conoce como trabajo en minterms (simplificación utilizando los unos). Existe otra técnica paralela que trabaja con maxitérminos (simplificación utilizando los ceros). Seguidamente, recogemos con más detalle las reglas a aplicar para la simplificación por minterms.
+e Cada celda (mintérmino) sobre un mapa de Karnaugh de dos variables tiene dos celdas (minterms) adyacentes lógicamente sobre un mapa de Karnaugh de tres variables, cada mintérmino tendrá tres adyacentes, etc. En general, cada celda en un mapa de Karnaugh de n variables tiene n celdas adyacentes de modo que cada par de celdas adyacentes difieren precisamente en una variable.
+e Al combinar las celdas en un mapa de Karnaugh agruparemos un número de minterms que sea potencia de 2. Al agrupar 2 celdas eliminamos 1 variable, al agrupar 4 celdas eliminamos 2 variables, etc. En general al agrupar 2" celdas eliminamos n variables. Debemos, por tanto, agrupar tantas celdas como sea posible. Cuántas más celdas tenga cada grupo, mayor será la simplificación.
+11
+Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+e Debemos cubrir todas las celdas minterms) de la función con el menor número posible de grupos. Un mintérmino está cubierto si está incluido al menos en un grupo. A menor número de grupos, menos términos tendrá la función minimizada. Debemos utilizar cada celda al menos una vez, pero podemos usarlas en más de un grupo. Tan pronto hayamos utilizado todos los minterms al menos una vez nos detenemos.
+e Lacombinación de celdas en el mapa, se hará siempre empezando por los minterms que tienen menor número de celdas adyacentes (los más solitarios en el mapa). Los minterms con varios términos adyacentes ofrecen más combinaciones posibles y, por tanto, deben combinarse más adelante en el proceso de minimización.
+6. Circuitos secuenciales
+Especificaciones
+El comportamiento de los circuitos secuenciales se representa mediante diagramas de estados, en donde los estados son círculos, y las transiciones flechas, éstas se-activan en función de las variables de entrada, por ejemplo:
+
+Las salidas, se representarán en los estados.en la máquina de Moore, y en las transiciones en la máquina de Mealy (como en la figura anterior).
+6.1.Biestables
+Los circuitos secuenciales se van a diseñar a partir de los biestables, y se pueden clasificar según la lógica que utilizan en:
+
+Biestable JK
+
+Entrada
+J K
+0:10
+0 1
+1 o)
+1:14
+
+Qantes
+Q
+Q Q
+Q
+
+Q después
+Q
+0 1
+Q
+
+Biestable D
+
+Entrada
+D
+
+Qantes
+
+Q después
+
+12 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+Q
+
+1
+
+Q
+
+Biestable T
+Entrada T
+
+Qantes
+
+0
+
+Q
+
+1
+
+Q
+
+O AbacusNT 2020
+o) 1
+Q después
+Q Q
+
+6.2.Principales módulos estándar
+
+Alguno de los principales módulos estándares de circuitos secuenciales son: Registro: Almacena un vector de bits mediante la conexión de biestables entre sí. Contador: Su salida es un número binario codificado según un sistema de representación específico (binario puro, en exceso M, etc.), el cual se irá incrementado de uno en uno hasta llegar a P-1, a partir del cual, reiniciará la cuenta.
+
+6.3.
+
+Diseño de circuitos secuenciales
+
+Las fases para diseñar de forma sistemática un circuito secuencial son: 4 Codificar las especificaciones de alto nivel en especificaciones binarias
+2. Modelar una máquina de estados (de Mealy o de Moore) que describa el problema.
+3. Representar la tabla de transición de estados, y de funciones de salida. 4 Simplificar las funciones de los estados y de las salidas mediante mapas de Karnaugh.
+
+6.3.1. Técnicas de diseño actuales
+Actualmente, no se puede abordar el diseño de un sistema complejo sin el uso de un HDL (lenguaje de descripción de hardware), para automatizar las tareas de diseño indicando especificaciones a alto nivel. Los HDL más utilizados son VHDL, Verilog y ABEL (SystemVerilog probablemente sea el próximo estándar de la IEEE).
+
+7. Conclusión.
+A modo de síntesis, se podría indicar que, una vez comprendida la técnica de los mapas de Karnaugh, la base para diseñar circuitos combinacionales y secuenciales es sencilla. Sin embargo, los circuitos de las maquinas comerciales actuales son de una enorme complejidad, es por ello que se hace necesario el uso de técnicas avanzadas de diseño asistidas por ordenador, tales como Verilog.
+
+13 Elies Martos Robles 47852501N 605014179 eliesmr4(Ogmail.com
+
+O AbacusNT 2020
+Actualmente con la aparición en el mercado tecnológico de dispositivos reprogramables como con son los FPGA y CPLD y el de los lenguajes de descripción de hardware VHDLy Verilog, también se podría decantar el estudio de este tema desde el punto de vista del diseño software de los sistemas digitales tanto secuenciales como e incluso para el montaje de pequeños circuitos utilizando dispositivos microcontroladores programables (PIC) como Arduino o Rasberry Pi Zero.
+7.1.Sistema educativo
+Este tema no tiene una aplicación directa en ningún módulo profesional, aunque podría estudiarse de forma complementaria en: Grado Medio
+e Montaje y Mantenimiento de Equipos (SMR) (PES/SAI) Grado Superior
+e Sistemas informáticos (DAM / DAW) (PES/SAI) e Fundamentos de hardware (ASIR) (PES/SAI)
+8. Bibliografía
+De Anasagasti, Miguel. "Fundamentos de la Computadora" 9*ed 2004 Edt. Paraninfo Patterson D.A. y Hennessy JL. "Estructura y diseño de computadoras: la interfaz hardware/software" 4* Ed. (2005) Edt McGraw-Hill Prieto A, Lloris A, Torres JC. "Introducción a la Informática" 4*ed. (2006) Edt. McGraw-Hill Jiménez Cumbreras, Isabel M* "Sistemas Informáticos" 2?Ed (2018) Edt. Garceta Morris Mano, Diseño Digital, (2017) Edt Pearson
+14
+
+
